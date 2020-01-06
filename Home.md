@@ -52,7 +52,7 @@ Other:
 
 Vcc/Gnd - Power/Ground
 
-The HX711 board can run at either 10Hz (By default) or 80Hz. Some boards have a select jumper to solder/break track. To acheive 80Hz without this selector (on cheaper version boards) the Rate pin requires +v. Cut the track directly next to pin15 "Rate" (Some forum posts needlessly go to the trouble of lifting pin15 off the board!) and then solder pin15 to pin16 (Vcc) directly above. 
+The HX711 board can run at either 10Hz (By default) or 80Hz. Some boards have a select jumper to solder/break track. To achieve 80Hz without this selector (on cheaper version boards) the Rate pin requires +v. Cut the track directly next to pin15 "Rate" (Some forum posts needlessly go to the trouble of lifting pin15 off the board!) and then solder pin15 to pin16 (Vcc) directly above. 
 
 
 
@@ -89,7 +89,7 @@ The hx711.h library file details the .begin command having a gain parameter. If 
 		
 If the load cell doesn't perform as expect, switch around either: A+ with A- (red wires) or the E+ with E-. (Either option is doing the same thing).		
 
-Usefull Info:
+Useful Info:
 
 https://learn.sparkfun.com/tutorials/load-cell-amplifier-hx711-breakout-hookup-guide?_ga=2.166487294.1982490767.1578266625-357928328.1568243893
 
@@ -103,7 +103,7 @@ One of the 3 wire load cells has been replaced by 2x 1K resistors to complete th
 
 See CAD "Single_Holder" by GeekyDeaks.
 
-Usefull Info: Step 2 on the link below shows the relevant connections between the remaining loadcell and resistors.
+Useful Info: Step 2 on the link below shows the relevant connections between the remaining loadcell and resistors.
 
 https://www.instructables.com/id/Tutorial-to-Interface-HX711-With-Load-Cell-Straigh/
 
@@ -116,22 +116,22 @@ Pedal off = 3.0v
 Pedal 100% = 1.9v
 
 
-Suppliying PWM signal direct to the G29 (pin9) from the Pro Micro didn't work, so a  basic passive low pass filer was added.
+Supplying PWM signal direct to the G29 (pin9) from the Pro Micro didn't work, so a  basic passive low pass filer was added.
 Consisting of :
 
 1x 2.2uF Capacitor
 &
 1x 4.7k resistor
 
-The pedal then operated OK and is usable. However, visually, it is noted that there is flicker on the brake pedal travel. This is work in progress to improve/resolve. Will investingate the use of a DAC board (MCP4725) in place of the Low pass filter and/or running the Arduino at 8Hz (3.3v)
+The pedal then operated OK and is usable. However, visually, it is noted that there is flicker on the brake pedal travel. This is work in progress to improve/resolve. Will investigate the use of a DAC board (MCP4725) in place of the Low pass filter and/or running the Arduino at 8Hz (3.3v)
 
-Usefull info:
+Useful info:
 
 https://provideyourown.com/2011/analogwrite-convert-pwm-to-voltage/
 
 # Arduino Pro Micro 5v 16Hz
 
-Requires USB power,so usefull to have a PC close to Pedals for (programming and power)
+Requires USB power,so useful to have a PC close to Pedals for (programming and power)
 
 Use any of the Data pins to receive the HX711 CLK and Data signals (any two of the 18 "Blue" pins on link below). In this project pin15 was used for Data, pin14 for CLK.
 
@@ -147,11 +147,8 @@ It was determined that PWM(255) wasn't 5v,it was 4.7v (Pro Micro Voltage drop du
 
 1.9v - PWM(103) - 100% Brake Pedal
 
-https://learn.sparkfun.com/tutorials/pro-micro--fio-v3-hookup-guide/hardware-overview-pro-micro
 
-
-
-Note: be carefull of the USB connector, Unfortunately itdoesn't take much to knock it off
+Note: be careful of the USB connector, Unfortunately it doesn't take much to knock it off
 
 
 # Currently investigating running the 5v 16Hz Pro Micro at 3.3v 8Hz. so the project can be powered by the G29.......
