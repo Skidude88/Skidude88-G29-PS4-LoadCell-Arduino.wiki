@@ -99,6 +99,8 @@ https://www.instructables.com/id/How-to-Interface-HX711-Balance-Module-With-Load
 
 One of the 3 wire load cells is replaced by 2x 1K resistors to complete the 2nd half of the Wheatstone Bridge.
 
+CAD v3 was developed by GeekyDeaks
+
 Usefull Info: Step 2 on the link below shows the relevant connections between the remaining loadcell and resistors.
 
 https://www.instructables.com/id/Tutorial-to-Interface-HX711-With-Load-Cell-Straigh/
