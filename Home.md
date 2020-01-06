@@ -21,7 +21,7 @@ For single load cell configuration:
 2x 1k resistors
 
 # Other Project Requirements
-A Mate with a 3D printer 
+A Mate with a 3D printer (& beers for them)
 
 CAD design - see main GeekyDeaks project above.
 
