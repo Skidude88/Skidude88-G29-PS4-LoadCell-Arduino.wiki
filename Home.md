@@ -52,7 +52,7 @@ Other:
 
 Vcc/Gnd - Power/Ground
 
-The HX711 board can run at either 10Hz (By default) or 80Hz. Some boards have a select jumper to solder/break track. To achieve 80Hz without this selector (on cheaper version boards) the Rate pin requires +v. Cut the track directly next to pin15 "Rate" (Some forum posts needlessly go to the trouble of lifting pin15 off the board!) and then solder pin15 to pin16 (Vcc) directly above. 
+The HX711 board can run at either 10Hz (By default) or 80Hz. Some boards have a select jumper to solder/break track to change the Freq. To achieve 80Hz without this selector (on cheaper version boards) the Rate pin requires +v. Cut the track directly next to pin15 "Rate" (Some forum posts needlessly go to the trouble of lifting pin15 off the board!) and then solder pin15 to pin16 (Vcc) directly above. 
 
 
 
