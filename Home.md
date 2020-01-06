@@ -64,6 +64,8 @@ https://www.arduino.cc/en/main/software
 
 Initially 2x 3 wire load cells were used, each being half of a Wheatstone Bridge
 
+See CAD "Dual_Holder" & "Dual_Spacer" by GeekyDeaks.
+
 LoadCell#1 - White wire, Connect to LoadCell#2 - Black wire
 
 LoadCell#2 - White wire, Connect to LoadCell#1 - Black wire
@@ -99,7 +101,7 @@ https://www.instructables.com/id/How-to-Interface-HX711-Balance-Module-With-Load
 
 One of the 3 wire load cells has been replaced by 2x 1K resistors to complete the 2nd half of the Wheatstone Bridge.
 
-CAD v3 was developed by GeekyDeaks
+See CAD "Single_Holder" by GeekyDeaks.
 
 Usefull Info: Step 2 on the link below shows the relevant connections between the remaining loadcell and resistors.
 
