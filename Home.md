@@ -26,7 +26,7 @@ A Mate with a 3D printer (& beers for them)
 CAD design - see main GeekyDeaks project above.
 
 
-# HX711
+# HX711 Load cell amplifier
 
 Input Pins (from Load Cells):
 
