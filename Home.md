@@ -120,6 +120,7 @@ Suppliying PWM signal direct to the G29 (pin9) from the Pro Micro didn't work, s
 Consisting of :
 
 1x 2.2uF Capacitor
+&
 1x 4.7k resistor
 
 The pedal then operated OK and is usable. However, visually, it is noted that there is flicker on the brake pedal travel. This is work in progress to improve/resolve. Will investingate the use of a DAC board (MCP4725) in place of the Low pass filter and/or running the Arduino at 8Hz (3.3v)
