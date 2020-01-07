@@ -1,4 +1,4 @@
-Whilst investigating bootloaders and trying to determine how to run a 5v 16Hz Pro Micro at 3.3v 8Hz, I noticed that the SparkFun "Hookup Guide" details a caution to selecting the correct board version.
+Whilst investigating bootloaders and trying to determine how to run a 5v 16MHz Pro Micro at 3.3v 8MHz, I noticed that the SparkFun "Hookup Guide" details a caution to selecting the correct board version.
 
 I'd been using the Pro Micro as Leonardo board when uploading sketches.
 
