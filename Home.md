@@ -87,7 +87,7 @@ The hx711.h library file details the .begin command having a gain parameter. If 
 		// The library default is "128" (Channel A).
 		void begin(byte dout, byte pd_sck, byte gain = 128);
 		
-If the load cell doesn't perform as expect, switch around either: A+ with A- (red wires) or the E+ with E-. (Either option is doing the same thing).		
+If the load cell doesn't perform as expected, switch around either: A+ with A- (red wires) or the E+ with E-. (Either option is doing the same thing).		
 
 Useful Info:
 
