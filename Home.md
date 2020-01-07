@@ -129,7 +129,7 @@ Useful info:
 
 https://provideyourown.com/2011/analogwrite-convert-pwm-to-voltage/
 
-# Arduino Pro Micro 5v 16Hz - Atmega32u4 AVR chip
+# Arduino Pro Micro 5v 16MHz - Atmega32u4 AVR chip
 
 Requires USB power,so useful to have a PC close to Pedals for (programming and power)
 
