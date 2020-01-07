@@ -23,7 +23,7 @@ For single load cell configuration:
 # Other Project Requirements
 A Mate with a 3D printer (& beers for them)
 
-CAD design - see main GeekyDeaks project above.
+CAD design - see main GeekyDeaks project https://github.com/GeekyDeaks/g29-load-cell.
 
 
 # HX711 Load cell amplifier
