@@ -38,7 +38,7 @@ Command line used was:
 avrdude.exe -p m32u4 -c arduino -P com3 -b 57600 -U flash:w:blanksketch.hex:i
 
 
-It's at this point the USB connector came off.
+It's at this point the USB connector came off the board.
 
 
 
