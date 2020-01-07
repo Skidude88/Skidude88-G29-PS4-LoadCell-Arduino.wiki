@@ -23,7 +23,7 @@ Retrospectively examining the board.txt files, the id will have changed form 234
 
 I exhausted all avenues to try to install the driver but couldn't get windows 10 to play ball loading the driver from the SparkFun site.  
 
-The arduino pro bootloader is available briefly (for 8 seconds) on a different Com port (com3) from a triggered reset. In the absence of a reset button on the Pro Micro, this is achieved by putting the RST pin to GND with a double tap. com3 then becomes available  (for 8 secs) visible in device manager.
+The arduino Pro Micro bootloader is available briefly (for 8 seconds) on a different Com port (com3) from a triggered reset. In the absence of a reset button on the Pro Micro, this is achieved by putting the RST pin to GND with a double tap. com3 then becomes available  (for 8 secs) visible in Window's device manager.
 
 In the past I'd successfully managed to use this window, to compile and upload an empty sketch (anything more than an empty sketch and the 8 secs wasn't long enough) in the IDE software, which requires two resets....
 
