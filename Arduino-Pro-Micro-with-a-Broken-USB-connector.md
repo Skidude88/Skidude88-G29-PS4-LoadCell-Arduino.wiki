@@ -27,7 +27,7 @@ The arduino pro bootloader is available briefly (for 8 seconds) on a different C
 
 In the past I'd successfully managed to use this window, to compile and upload an empty sketch (anything more than an empty sketch and the 8 secs wasn't long enough) in the IDE software, which requires two resets....
 
-The 1st reset to load up the sketch into the IDE software and have the bootloader com port (com3) be available to select, the 2nd reset to then quickly press CTRL-U (shortcut key) in the software, to upload the sketch as quick as possible to the board.
+The 1st reset to load up the sketch into the IDE software and have the bootloader com port (com3) be available to select, the 2nd reset to then quickly press CTRL-U (shortcut key) in the software, to compile and upload the sketch as quick as possible to the board. (IDE software has no ability to upload a pre compiled sketch)
 
 Unfortunately this wouldn't work. I also tried compiling the file as a .hex and tried loading directly with avrdude, but got "unable to Sync" error.
 
