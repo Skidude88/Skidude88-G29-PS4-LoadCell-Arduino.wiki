@@ -15,7 +15,7 @@ The imported, additional, "SparkFun" boards config file is an additional "boards
 
 From examining these config files, it became apparent that the IDE software is just using avrdude command line in the background.
 
-In the IDE software, using the newly included SparkFun "Pro Micro 5v" as the board to upload a sketch, the Sketch uploaded OK and the Pro Micro restarted and the sketch ran OK, But!!!!..
+In the IDE software, using the newly included SparkFun "Pro Micro 5v" as the board to upload a sketch, the Sketch uploaded OK , the Pro Micro restarted and the sketch ran OK, But!!!!..
 
 The device id changed. The device\com port (com4) was no longer available in Windows 10 and requires the SparkFun Pro Micro Windows 10 USB driver to be installed.
 
