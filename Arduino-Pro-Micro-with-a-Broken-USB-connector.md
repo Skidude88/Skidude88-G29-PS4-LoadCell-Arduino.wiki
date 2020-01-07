@@ -1,6 +1,6 @@
 Whilst investigating bootloaders and trying to determine how to run a 5v 16MHz Pro Micro at 3.3v 8MHz, I noticed that the SparkFun "Hookup Guide" details a caution to selecting the correct board version (5v or 3.3v) when uploading a sketch.
 
-I'd been using the Pro Micro as Leonardo board when uploading sketches.
+I'd been using the Pro Micro as Leonardo board when uploading sketches, which is just has a 5v version.
 
 The SparkFun boards are made available in the board list by the inclusion of: 
 https://raw.githubusercontent.com/sparkfun/Arduino_Boards/master/IDE_Board_Manager/package_sparkfun_index.json
