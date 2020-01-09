@@ -1,5 +1,5 @@
 # Schematic for Analogue Project - 2x 3Wire Load Cell
-![Schematic_2x3Wire_LoadCell](pcb/2x3WireLoadCellSchematic.PNG)
+(![Schematic_2x3Wire_LoadCell](pcb/2x3WireLoadCellSchematic.PNG))
 
 
 # Schematic for Analogue Project - 1x 3Wire Load Cell
