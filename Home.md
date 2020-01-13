@@ -157,6 +157,8 @@ Atmega32u4 Datasheet:
 
 _**6.2.1Default Clock Source ATmega16U4 and ATmega32U4The device is shipped with Low Power Crystal Oscillator (8.0 - 16MHz) enabled and with the fuse CKDIV8 programmed, resulting in 1.0MHz system clock with an 8MHz crystal. See Table 28-5 on page 355 for an overview of the default Clock Selection Fuse setting.**_
 
+This equates to the fuses by default being lfuse: 0x5E, hfuse: 0x99 xfuse: 0xf3
+
 TBC - Process may be different depending on a bootlooder being present or the Board being Programmed by ISP
 
 #Without a Bootloader
