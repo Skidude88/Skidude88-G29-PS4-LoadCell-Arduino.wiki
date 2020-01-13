@@ -161,11 +161,10 @@ This equates to the 32u4 lfuses by default being set to 0x5E.
 
 The Ardiuno Pro Micro boards have their own 16MHz oscillator, so as far as the 32u4 is concerned its oscillator is external
 
-**Confused! - Online fuse calculators all calculate 0xff to be ext Oscillator, 8MHz , startup 16k +65ms**
-Unless these sites are just assuming the oscillators in use are 8MHz?
+Online fuse calculators all calculate 0xff to be ext Oscillator, 8MHz , startup 16k +65ms but from data sheet...
 
 lfuse 0xff:
-Cksel0:3 is 1111 - low power crystal oscillator
+Cksel0:3 is 1111 - low power crystal oscillator. (SKSEL1:3 is 111 = freq range 8 - 16MHz)
 Sut0:1 is 11 (with cksel0 1) - crystal oscillating, slow rising power
 Ckout is 1 - Clock Out/routed - off.
 Ckdiv8 is 1 - Divide clock by 8 off.
