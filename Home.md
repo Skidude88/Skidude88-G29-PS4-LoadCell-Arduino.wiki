@@ -152,3 +152,45 @@ Note: be careful of the USB connector, Unfortunately it doesn't take much to kno
 
 
 # Currently investigating running the 5v 16MHz Pro Micro at 3.3v 8MHz. so the project can be powered by the G29.......
+
+TBC - Process may be different depending on a bootlooder being present or the Board being Programmed by ISP
+
+#Without a Bootloader
+
+Could just be a case of adding:
+
+``#include <power.h>`` in the sketch header 
+
+putting in setup() : 
+``Clock_Prescaler_Set(clock_div_2)``
+
+#With a Bootloader
+
+
+
+To investigate if this is simply a case of creating a new Menu Option in the Board.txt, that has 
+
+**Fuses:**
+
+lfuse : changed from  0xff -> 0x7f (CKDiv8 set active - Clock will now be 16/8 = 2MHz instead of 16Mhz)
+
+hfuse : No change (0xd8)
+
+xfuse : changed from 0xcb -> 0xfe (Brown Out Detect - BOD - set to 2v)
+
+unlock : No change (0x3f)
+
+lock : No change (0x2f)
+
+**ALSO:**
+
+f_cpu set to 2000000L
+
+and in the Sketch a clock correction set to ?
+
+
+Useful Linnks:
+https://embedds.com/all-you-need-to-know-about-avr-fuses/
+
+http://www.engbedded.com/fusecalc/
+
