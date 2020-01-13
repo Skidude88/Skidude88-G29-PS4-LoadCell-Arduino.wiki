@@ -74,23 +74,23 @@ The "Arduino ISP" sketch needs a few tweaks.
 
 **Uncomment :**
 
-#define USE_OLD_STYLE_WIRING
+``#define USE_OLD_STYLE_WIRING``
 
 **and replace UNO pins....**
 
-_//#define PIN_MOSI	11_
+``//#define PIN_MOSI	11``
 
-_//#define PIN_MISO	12_
+``//#define PIN_MISO	12``
 
-_//#define PIN_SCK	13_
+``//#define PIN_SCK	13``
 
 **with PRO MICRO pins....**
 
-_#define PIN_MOSI  16_
+``#define PIN_MOSI  16``
 
-_#define PIN_MISO  14_
+``#define PIN_MISO  14``
 
-_#define PIN_SCK   15_
+``#define PIN_SCK   15``
 
 
 RESET is left as default (pin 10)
@@ -103,21 +103,21 @@ Load up the programmers.txt file located C:\Program Files (x86)\Arduino\hardware
 
 **And append with:**
 
-_arduinoasispatmega32u4.name=Arduino as ISP (ATmega32U4)_
+`arduinoasispatmega32u4.name=Arduino as ISP (ATmega32U4)`
 
-_arduinoasispatmega32u4.communication=serial_
+`arduinoasispatmega32u4.communication=serial`
 
-_arduinoasispatmega32u4.protocol=arduino_
+`arduinoasispatmega32u4.protocol=arduino`
 
-_arduinoasispatmega32u4.speed=19200_
+`arduinoasispatmega32u4.speed=19200`
 
-_arduinoasispatmega32u4.program.protocol=arduino_
+`arduinoasispatmega32u4.program.protocol=arduino`
 
-_arduinoasispatmega32u4.program.speed=19200_
+`arduinoasispatmega32u4.program.speed=19200`
 
-_arduinoasispatmega32u4.program.tool=avrdude_
+`arduinoasispatmega32u4.program.tool=avrdude`
 
-_arduinoasispatmega32u4.program.extra_params=-P{serial.port} -b{program.speed}_
+`arduinoasispatmega32u4.program.extra_params=-P{serial.port} -b{program.speed}`
 
 
 Reload the IDE software, now in Tools > Programmer : "Arduino as ISP (ATmega32U4)" should be a new menu option available to select.
@@ -133,9 +133,9 @@ Once loaded and the Slave board reset (as Master pin10 sent "reset" to Slave RST
 
 I've since added to the sketch setup()
 
-**TXLED0;**
+`TXLED0;`
 
-**RXLED0;**
+`RXLED0;`
 
 To switch the LEDs off.
 
