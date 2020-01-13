@@ -143,7 +143,7 @@ I'm wondering if this is something to do with the slave no longer having a bootl
 
 https://www.instructables.com/id/Overview-the-Arduino-sketch-uploading-process-and-/
 
-To restore the Slave back to having a bootloader you can wipe the loaded program. With the Master board running as an ISP, select the "Burn Bootloader" option in Tools.   
+To restore the Slave back to having a bootloader you can wipe the loaded program. With the Master board running as an ISP, select the "Burn Bootloader" option in Tools.  It's worth noting that running "Burn Bootloader" to the Pro Micro whilst running normally (ie not as an ISP) doesn't do anything, it doesn't write a bootloader to the directly connected board. If you run in verbose mode, you'll see the "burn" eventually time out and error. 
 
 
 
