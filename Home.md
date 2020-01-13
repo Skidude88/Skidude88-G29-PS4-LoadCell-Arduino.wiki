@@ -157,7 +157,20 @@ Atmega32u4 Datasheet:
 
 _**6.2.1Default Clock Source ATmega16U4 and ATmega32U4The device is shipped with Low Power Crystal Oscillator (8.0 - 16MHz) enabled and with the fuse CKDIV8 programmed, resulting in 1.0MHz system clock with an 8MHz crystal. See Table 28-5 on page 355 for an overview of the default Clock Selection Fuse setting.**_
 
-This equates to the fuses by default being lfuse: 0x5E, hfuse: 0x99 xfuse: 0xf3
+This equates to the 32u4 lfuses by default being set to 0x5E.
+
+The Ardiuno Pro Micro boards have their own 16MHz oscillator, so as far as the 32u4 is concerned its oscillator is external
+
+**Confused! - Online fuse calculators all calculate 0xff to be ext Oscillator, 8MHz , startup 16k +65ms**
+Unless these sites are just assuming the oscillators in use are 8MHz?
+
+lfuse 0xff:
+Cksel0:3 is 1111 - low power crystal oscillator
+Sut0:1 is 11 (with cksel0 1) - crystal oscillating, slow rising power
+Ckout is 1 - Clock Out/routed - off.
+Ckdiv8 is 1 - Divide clock by 8 off.
+
+concerned the clk is this is ext16
 
 TBC - Process may be different depending on a bootlooder being present or the Board being Programmed by ISP
 
