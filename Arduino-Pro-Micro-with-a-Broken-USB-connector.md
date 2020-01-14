@@ -127,7 +127,9 @@ Reload the IDE software, now in Tools > Programmer : "Arduino as ISP (ATmega32U4
 2-Make sure the correct Slave target "Board" type is selected , in my case the same as the Master (Pro Micro/Arduino Leonardo).
 
 3-Instead of selecting "Upload", select "Upload Using Programmer"
+This builds the following avrdude cmdline
 
+`C:\Program Files (x86)\Arduino\hardware\tools\avr/bin/avrdude -CC:\Program Files (x86)\Arduino\hardware\tools\avr/etc/avrdude.conf -v -patmega32u4 -carduino -PCOM4 -b19200 -Uflash:w:C:\Program Files (x86)\Arduino\hardware\arduino\avr/bootloaders/caterina/Caterina-Leonardo.hex:i -Ulock:w:0x2F:m `
 
 Once loaded and the Slave board reset (as Master pin10 sent "reset" to Slave RST pin), TX and RX LED's are on solid!  Yet running the same sketch on the Master board doesn't do this. However checking the pwm output on Pin9, v = 3.1v, so the board & program are working.
 
