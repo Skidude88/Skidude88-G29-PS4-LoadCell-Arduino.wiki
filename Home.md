@@ -161,7 +161,7 @@ This equates to the 32u4 lfuses by default being set to 0x5E.
 
 The Ardiuno Pro Micro boards have their own 16MHz oscillator, so as far as the 32u4 is concerned its oscillator is external
 
-Online fuse calculators calculate 0xff to be ext Oscillator, 8MHz , startup 16k +65ms but from data sheet...
+Online fuse calculators calculate 0xff to be ext Oscillator, 8MHz , startup 16k +65ms , from the datasheet...
 
 lfuse 0xff:
 
@@ -175,7 +175,7 @@ Ckdiv8 is 1 - Divide clock by 8 off.
 
 TBC - Process may be different depending on a bootlooder being present or the Board being Programmed by ISP
 
-#Without a Bootloader
+# Without a Bootloader
 
 Could just be a case of adding:
 
@@ -184,7 +184,7 @@ Could just be a case of adding:
 putting in setup() : 
 ``Clock_Prescaler_Set(clock_div_2)``
 
-#With a Bootloader
+# With a Bootloader
 
 
 
