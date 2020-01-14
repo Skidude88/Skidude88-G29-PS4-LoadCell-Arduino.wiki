@@ -210,5 +210,7 @@ and in the Sketch a clock correction set to ?
 Useful Linnks:
 https://embedds.com/all-you-need-to-know-about-avr-fuses/
 
+http://www.martyncurrey.com/arduino-atmega-328p-fuse-settings/
+
 http://www.engbedded.com/fusecalc/
 
