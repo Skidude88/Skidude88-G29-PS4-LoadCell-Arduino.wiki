@@ -161,15 +161,17 @@ This equates to the 32u4 lfuses by default being set to 0x5E.
 
 The Ardiuno Pro Micro boards have their own 16MHz oscillator, so as far as the 32u4 is concerned its oscillator is external
 
-Online fuse calculators all calculate 0xff to be ext Oscillator, 8MHz , startup 16k +65ms but from data sheet...
+Online fuse calculators calculate 0xff to be ext Oscillator, 8MHz , startup 16k +65ms but from data sheet...
 
 lfuse 0xff:
-Cksel0:3 is 1111 - low power crystal oscillator. (SKSEL1:3 is 111 = freq range 8 - 16MHz)
-Sut0:1 is 11 (with cksel0 1) - crystal oscillating, slow rising power
-Ckout is 1 - Clock Out/routed - off.
-Ckdiv8 is 1 - Divide clock by 8 off.
 
-concerned the clk is this is ext16
+Cksel0:3 is 1111 - low power crystal oscillator. (SKSEL1:3 is 111 = freq range 8 - 16MHz)
+
+Sut0:1 is 11 (with cksel0 1) - crystal oscillating, slow rising power
+
+Ckout is 1 - Clock Out/routed - off.
+
+Ckdiv8 is 1 - Divide clock by 8 off.
 
 TBC - Process may be different depending on a bootlooder being present or the Board being Programmed by ISP
 
@@ -188,13 +190,13 @@ putting in setup() :
 
 To investigate if this is simply a case of creating a new Menu Option in the Board.txt, that has 
 
-**Fuses:**
+**Fuses set as:**
 
 lfuse : changed from  0xff -> 0x7f (CKDiv8 set active - Clock will now be 16/8 = 2MHz instead of 16Mhz)
 
 hfuse : No change (0xd8)
 
-xfuse : changed from 0xcb -> 0xfe (Brown Out Detect - BOD - set to 2v)
+xfuse : Changed from 0xcb -> 0xfe (Brown Out Detect - BOD - set to 2v from 2.6v)
 
 unlock : No change (0x3f)
 
@@ -207,7 +209,7 @@ f_cpu set to 2000000L
 and in the Sketch a clock correction set to ?
 
 
-Useful Linnks:
+Useful Links:
 https://embedds.com/all-you-need-to-know-about-avr-fuses/
 
 http://www.martyncurrey.com/arduino-atmega-328p-fuse-settings/
