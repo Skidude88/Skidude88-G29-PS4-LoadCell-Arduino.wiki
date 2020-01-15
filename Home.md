@@ -175,18 +175,6 @@ Ckdiv8 is 1 - Divide clock by 8 off.
 
 TBC - Process may be different depending on a bootlooder being present or the Board being Programmed by ISP
 
-# Without a Bootloader
-
-Could just be a case of adding:
-
-``#include <power.h>`` in the sketch header 
-
-putting in setup() : 
-``Clock_Prescaler_Set(clock_div_2)``
-
-# With a Bootloader
-
-
 
 To investigate if this is simply a case of creating a new Menu Option in the Board.txt, that has 
 
@@ -202,11 +190,21 @@ unlock : No change (0x3f)
 
 lock : No change (0x2f)
 
-**ALSO:**
+ALSO 
 
-f_cpu set to 2000000L
+Specify f_cpu = 2000000L
 
-and in the Sketch a clock correction set to ?
+This will set the "boot mode" speeds for the lower voltage and specify the "compiler speed"
+
+The board, once booted is still running at 16MHz (fuses only specified the bootload settings)
+
+So in the Sketch , set the boards freq to be 8Mhz with the following :
+
+``#include <power.h>`` in the sketch header 
+
+and putting in setup() : 
+``Clock_Prescaler_Set(clock_div_2)``
+Div_2 - 16MHz /2 = 8Mhz
 
 
 Useful Links:
