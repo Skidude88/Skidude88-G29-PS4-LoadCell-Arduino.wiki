@@ -155,28 +155,30 @@ Note: be careful of the USB connector, Unfortunately it doesn't take much to kno
 
 Atmega32u4 Datasheet:
 
-_**6.2.1Default Clock Source ATmega16U4 and ATmega32U4The device is shipped with Low Power Crystal Oscillator (8.0 - 16MHz) enabled and with the fuse CKDIV8 programmed, resulting in 1.0MHz system clock with an 8MHz crystal. See Table 28-5 on page 355 for an overview of the default Clock Selection Fuse setting.**_
+_6.2.1Default Clock Source ATmega16U4 and ATmega32U4The device is shipped with Low Power Crystal Oscillator (8.0 - 16MHz) enabled and with the fuse CKDIV8 programmed, resulting in 1.0MHz system clock with an 8MHz crystal. See Table 28-5 on page 355 for an overview of the default Clock Selection Fuse setting._
 
-This equates to the 32u4 lfuses by default being set to 0x5E.
+This equates to the 32u4 lfuses, by default, being set to 0x5E.
 
-The Ardiuno Pro Micro boards have their own 16MHz oscillator, so as far as the 32u4 is concerned its oscillator is external
+The Ardiuno Pro Micro boards have their own 16MHz oscillator, so as far as the 32u4 is concerned its oscillator is external.
 
 Online fuse calculators calculate 0xff to be ext Oscillator, 8MHz , startup 16k +65ms , from the datasheet...
 
 lfuse 0xff:
 
-Cksel0:3 is 1111 - low power crystal oscillator. (SKSEL1:3 is 111 = freq range 8 - 16MHz)
+CKSEL0:3 is 1111 - low power crystal oscillator. (SKSEL1:3 is 111 = freq range 8 - 16MHz)
 
-Sut0:1 is 11 (with cksel0 1) - crystal oscillating, slow rising power
+SUT0:1 is 11 (with cksel0 1) - crystal oscillating, slow rising power
 
-Ckout is 1 - Clock Out/routed - off.
+CKOUT is 1 - Clock Out/routed - off.
 
-Ckdiv8 is 1 - Divide clock by 8 off.
-
-TBC - Process may be different depending on a bootlooder being present or the Board being Programmed by ISP
+CKDIV8 is 1 - Divide clock by 8 off.
 
 
-To investigate if this is simply a case of creating a new Menu Option in the Board.txt, that has 
+# TBC: 
+
+
+Could simply be a case of creating a new Menu Option in the Board.txt. (Or using cmdline avrdude) with
+
 
 **Fuses set as:**
 
@@ -190,21 +192,25 @@ unlock : No change (0x3f)
 
 lock : No change (0x2f)
 
-ALSO 
+**Also specify:**
 
-Specify f_cpu = 2000000L
+f_cpu = 2000000L
 
-This will set the "boot mode" speeds for the lower voltage and specify the "compiler speed"
+These menu settings should set the "bootloader" speeds for the lower 3.3 voltage @  8Mhz and specify the "compiler/cpu speed"
 
-The board, once booted is still running at 16MHz (fuses only specified the bootload settings)
+The board, once booted, is still running at 16MHz (fuses only specified the bootload settings). So in the Sketch , set the boards freq to be 8Mhz with the following :
 
-So in the Sketch , set the boards freq to be 8Mhz with the following :
+in the sketch header
 
-``#include <power.h>`` in the sketch header 
+`#include <power.h>`
 
 and putting in setup() : 
-``Clock_Prescaler_Set(clock_div_2)``
-Div_2 - 16MHz /2 = 8Mhz
+
+`//Div_2 - 16MHz /2 = 8Mhz`
+
+`Clock_Prescaler_Set(clock_div_2)`
+
+
 
 
 Useful Links:
