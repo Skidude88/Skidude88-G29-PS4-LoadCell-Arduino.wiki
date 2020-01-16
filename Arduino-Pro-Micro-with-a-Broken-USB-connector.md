@@ -37,6 +37,10 @@ C:\Program Files (x86)\Arduino\hardware\tools\avr\bin
 Command line used was:
 avrdude.exe -p m32u4 -c arduino -P com3 -b 57600 -U flash:w:blanksketch.hex:i
 
+The following successfully uploaded a previously compiled sketch after cocking up the upload again with an incorrect board selection. Doing a reset and pressig return with the line typed out takes about 2secs to upload
+ 
+`avrdude.exe –C avrdude.conf -v –p atmega32u4 –c avr109 –P COM3 –b 57600 -D –U flash:w:sketch_EMPTY.hex:i`
+
 (Having put the hex file in the avrdude bin directory)
 
 
