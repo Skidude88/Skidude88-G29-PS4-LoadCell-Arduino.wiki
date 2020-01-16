@@ -111,7 +111,7 @@ https://www.instructables.com/id/Tutorial-to-Interface-HX711-With-Load-Cell-Stra
 
 # G29 Pedal (more details on GeekyDeaks project site)
 
-Pedal off = 3.0v
+Pedal off = 3.1v
 
 Pedal 100% = 1.9v
 
