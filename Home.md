@@ -226,7 +226,8 @@ Specifying f_cpu = 2000000L in the in the menu option failed to upload to the bo
 **USBCore.cpp:679:2: error: #error "Clock rate of F_CPU not supported"**
 
 
-Useful Links:
+# Useful Links:
+
 https://embedds.com/all-you-need-to-know-about-avr-fuses/
 
 http://www.martyncurrey.com/arduino-atmega-328p-fuse-settings/
