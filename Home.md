@@ -208,7 +208,7 @@ and putting in setup() :
 
 `//Div_2 - 16MHz /2 = 8Mhz`
 
-`clock_prescaler_set(clock_div_2)`
+`clock_prescale_set(clock_div_2);`
 
 
 
