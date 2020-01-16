@@ -225,6 +225,8 @@ Specifying f_cpu = 2000000L in the in IDE/boards.txt  menu option failed to uplo
 
 **USBCore.cpp:679:2: error: #error "Clock rate of F_CPU not supported"**
 
+Changed to 8000000L - Upload worked OK.
+
 
 # Useful Links:
 
