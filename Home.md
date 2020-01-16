@@ -202,13 +202,13 @@ The board, once booted, is still running at 16MHz (fuses only specified the boot
 
 in the sketch header
 
-`#include <power.h>`
+`#include <avr/power.h>`
 
 and putting in setup() : 
 
 `//Div_2 - 16MHz /2 = 8Mhz`
 
-`Clock_Prescaler_Set(clock_div_2)`
+`clock_prescaler_set(clock_div_2)`
 
 
 
