@@ -221,7 +221,7 @@ and putting in setup() :
 
 # Some Results
 
-Specifying f_cpu = 2000000L in the in the menu option failed to upload to the board giving the following error
+Specifying f_cpu = 2000000L in the in IDE/boards.txt  menu option failed to upload to the board giving the following error
 
 **USBCore.cpp:679:2: error: #error "Clock rate of F_CPU not supported"**
 
