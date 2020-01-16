@@ -143,9 +143,17 @@ Use any of the 5x PWM pins to output the PWM "voltage" out to the low pass filte
 
 It was determined that PWM(255) wasn't 5v,it was 4.7v (Pro Micro Voltage drop due to onboard circuitry). This resulted in calculations being base as 
 
-3.0v - PWM(163) - 0% Brake Pedal
+3.1v - PWM(163) - 0% Brake Pedal
 
 1.9v - PWM(103) - 100% Brake Pedal
+
+With a 3.3v supply (from G29 Pedal) figures will around:
+
+PWM(240) = 3.1v
+
+PWM(147) = 1.9v
+
+
 
 
 Note: be careful of the USB connector, Unfortunately it doesn't take much to knock it off
