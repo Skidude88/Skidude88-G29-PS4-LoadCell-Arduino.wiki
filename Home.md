@@ -167,7 +167,7 @@ _6.2.1Default Clock Source ATmega16U4 and ATmega32U4The device is shipped with L
 
 This equates to the 32u4 lfuses, by default, being set to 0x5E.
 
-The Ardiuno Pro Micro boards have their own 16MHz oscillator, so as far as the 32u4 is concerned its oscillator is external.
+The Arduino Pro Micro boards have their own 16MHz oscillator, so as far as the 32u4 is concerned its oscillator is external.
 
 Online fuse calculators calculate 0xff to be ext Oscillator, 8MHz , startup 16k +65ms , from the datasheet...
 
@@ -202,7 +202,7 @@ lock : No change (0x2f)
 
 **Also specify:**
 
-f_cpu = 2000000L
+f_cpu = 8000000L
 
 These menu settings should set the "bootloader" speeds for the lower 3.3 voltage @  8Mhz and specify the "compiler/cpu speed"
 
@@ -221,11 +221,28 @@ and putting in setup() :
 
 # Some Results
 
-Specifying f_cpu = 2000000L in the in IDE/boards.txt  menu option failed to upload to the board giving the following error
+Incorrect Specifying f_cpu = 2000000L in the in IDE/boards.txt  menu option failed to upload to the board giving the following error
 
 **USBCore.cpp:679:2: error: #error "Clock rate of F_CPU not supported"**
 
 Changed to 8000000L - Upload worked OK.
+
+Problem now is, with just pedals connected up, the lpf, at rest, is 3.1v
+
+
+TESTING with 5v Board at 16MHZ as USB still required.
+
+Running with two load cells and a lpf - there were no issues, other than flicker of the brake application.
+
+The sketch code, after arbitrary scaling was applied was reading from the hx711 values, on full brake, around 700-900 (before being inverted).
+
+With one load cell and the same sketch and scaling, hx711 is now reading 120-200 (before being inverted) with the same force as before being applied. The Sketch has been modified to accommodate this and with a multi-meter hooked up a range from 3.1v-1.9v can be seen
+
+Two outstanding issues/problems are now present:
+
+1. Setting the PWM clock to 15hz to overcome the brake flicker, has changed the PWM(168) voltage from 3.1v @ 490hz to 3.56v
+
+1. As soon as I connect up the G29 Wheel Gnd and Signal (pin9), connect the G29 to PS4 and select it as a game controller, the pin9 voltage drops to 2.66v. This .44v drop , with the pedal at rest means Game Brake is applied. I currently can't compensate for this as the intention is to run at 3.3v. Changing the Max voltage from 3.1v to 3.3v, still only gives an output when connected up of 2.86v, which is still sort of the required 3.1v. 
 
 
 # Useful Links:
