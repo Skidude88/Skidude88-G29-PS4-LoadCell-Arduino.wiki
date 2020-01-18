@@ -227,22 +227,22 @@ Incorrect Specifying f_cpu = 2000000L in the in IDE/boards.txt  menu option fail
 
 Changed to 8000000L - Upload worked OK.
 
-Problem now is, with just pedals connected up, the lpf, at rest, is 3.1v
-
 
 TESTING with 5v Board at 16MHZ as USB still required for monitoring.
 
-Running with two load cells and a lpf - there were no issues, other than flicker of the brake application.
+With just pedals connected up to  hx711 and Pro Micro, the lpf, at rest, is kicking out 3.1v. 
+
+Previously, running with two load cells and a lpf - there were no issues, other than flicker of the brake application.
 
 The sketch code, after arbitrary scaling was applied was reading from the hx711, on full brake, around 700-900 (before being inverted).
 
-With one load cell and the same sketch and scaling, hx711 is now reading 120-200 (before being inverted) with the same force as before being applied. The Sketch has been modified to accommodate this and with a multi-meter hooked up a range from 3.1v-1.9v can be seen.
+Now, with one load cell and the same sketch and scaling, hx711 is now reading 120-200 (before being inverted) with the same force as before being applied. The Sketch has been modified to accommodate this and with a multi-meter hooked up a range from 3.1v-1.9v can be seen.
 
 Two outstanding issues/problems are now present:
 
 1. Setting the PWM clock to 15hz to overcome the brake flicker, has changed the PWM(168) voltage from 3.1v @ 490hz to 3.56v
 
-2. As soon as I connect up the G29 Wheel (Gnd and Signal -pin9) and connect the G29 to PS4 and select it as a game controller, the pin9 voltage drops from 3.1v to 2.66v. This .44v drop, with the pedal at rest means the game brake is applied. I currently can't compensate for this as the intention is to run at 3.3v. Changing the Max pwm output voltage from 3.1v to 3.3v, still only gives an output of 2.8v when connected up to the G29, which is sort of the required 3.1v. 
+2. As soon as the brake pedal is connected to the G29 Wheel (Gnd and Signal -pin9) and then the G29 powered from the to PS4 and selected as a game controller, the pin9 voltage drops from 3.1v to 2.66v. This .44v drop, with the pedal at rest means the game brake is applied. I currently can't compensate for this as the intention is to run at 3.3v. Changing the Max pwm output voltage from 3.1v to 3.3v, still only gives an output of 2.8v when connected up to the G29, which is sort of the required 3.1v. 
 
 
 # Useful Links:
