@@ -242,6 +242,21 @@ Two outstanding issues/problems are now present:
 
 1. Setting the PWM clock to 15hz to overcome the brake flicker, has changed the PWM(168) voltage from 3.1v @ 490hz to 3.56v
 
+Further testing shown below for 4.7v Pin9 (Timer1) PWM value to output 
+
+PWM value             490hz              15Khz
+
+127                   2.34v              2.33v
+
+150                   2.76v              3.11v              
+
+168                   3.10v              3.59v 
+
+190                   3.50v              4v
+
+225                   4.15v              4.46v
+
+
 2. As soon as the brake pedal is connected to the G29 Wheel (Gnd and Signal -pin9) and then the G29 powered from the to PS4 and selected as a game controller, the pin9 voltage drops from 3.1v to 2.66v. This .44v drop, with the pedal at rest means the game brake is applied. I currently can't compensate for this as the intention is to run at 3.3v. Changing the Max pwm output voltage from 3.1v to 3.3v, still only gives an output of 2.8v when connected up to the G29, which is sort of the required 3.1v. 
 
 
