@@ -240,9 +240,9 @@ Now, with one load cell and the same sketch and scaling, hx711 is now reading 12
 
 Two outstanding issues/problems are now present:
 
-1. Setting the PWM clock to 15hz to overcome the brake flicker, has changed the PWM(168) voltage from 3.1v @ 490hz to 3.56v
+1. Setting the PWM clock to 15hz to overcome the brake flicker, has changed the PWM(168) lpf voltage from 3.1v @ 490hz to 3.56v
 
-Further testing shown below for 4.7v Pin9 (Timer1) PWM value to output 
+Further testing shown below for 4.7v Pin9 (Timer1) PWM lpf value to output 
 
 PWM value_______490hz _______15Khz
 
