@@ -257,7 +257,7 @@ PWM value_______490hz _______15Khz
 225________________4.15v________4.46v
 
 
-[Possibly Useful PWM video](https://youtu.be/iP_f0KY7lx8)
+[Possibly Useful PWM video](https://youtu.be/9JXGIeM3BSI)
 
 https://forum.arduino.cc/index.php?topic=117425.0
 
