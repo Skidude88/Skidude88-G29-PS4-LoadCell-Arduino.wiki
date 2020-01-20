@@ -240,11 +240,19 @@ Now, with one load cell and the same sketch and scaling, hx711 is now reading 12
 
 Two outstanding issues/problems are now present:
 
-1. Setting the PWM clock to 15hz to overcome the brake flicker, has changed the PWM(168) lpf voltage from 3.1v @ 490hz to 3.56v
+1. Setting the PWM clock to 32Khz to overcome the brake flicker, has changed the PWM(168) lpf voltage from 3.1v @ 490hz to 3.56v
 
 ATMega 32u4 data sheet specifies the following:
 
 16-bit Timers/Counters (Timer/Counter1 and Timer/Counter3)
+
+By default the init comd sets the Timer1 Prescalar to div64, so freq (@16MHZ) = 16000000/62/512 =489Hz
+
+512 = 2x256 (up and down for phase correct PWM)
+
+Set No prescalar: timer1 @ 16KHz = 32MHz (16000000/1/512)  at 8KKHz = 15.6KHz (8000000/1/512)
+  
+`TCCR1B = (TCCR1B & 0b11111000) | 0b00000001;`
 
 Further testing shown below for 4.7v Pin9 (Timer1) PWM lpf value to output 
 
@@ -259,6 +267,15 @@ PWM value_______490hz _______15Khz
 190________________3.50v________4v
 
 225________________4.15v________4.46v
+
+To try a slow freq for timer1
+
+Set div 8, Fast PWM: Timer1 @ 16KHz = 7.8KHz (16000000/8/256) or at 8KHz = 3.9KHz (8000000/8/256)
+
+
+`  TCCR1B = (TCCR1B & 0b11100000) | 0b00001010; // Set 01010 (<LSB)`
+
+`  TCCR1A = (TCCR1A & 0b11111100) | 0b00000001;   //Set 01 (<LSB)`
 
 https://playground.arduino.cc/Main/TimerPWMCheatsheet/
 
