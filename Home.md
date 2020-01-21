@@ -285,7 +285,7 @@ FAST PWM only counts one way (256). Therefore it's twice as fast as for Phase Co
 
 `  TCCR1A = (TCCR1A & 0b11111100) | 0b00000001;   //Set 01 (<LSB)`
 
-Output for PWM(168) = 3.??v - Still higher than expected\required 3.1v
+Output for PWM(168) = 3.52v - Still higher than the expected\required 3.1v
 
 
 https://playground.arduino.cc/Main/TimerPWMCheatsheet/
