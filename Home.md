@@ -258,7 +258,7 @@ Setting No prescalar (div 1): timer1 PWM @ f_CPU 16KHz = 32MHz (16000000/1/512) 
   
 `TCCR1B = (TCCR1B & 0b11111000) | 0b00000001;`
 
-Further testing below showns increased output voltage for higher Timer1 frequency Using 4.7v Pin9.
+Further testing below shows increased output voltage for higher Timer1 PWM frequency Using 4.7v Pin9.
 
 PWM value_______490hz _______15Khz
 
