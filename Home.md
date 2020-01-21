@@ -25,7 +25,6 @@ A Mate with a 3D printer (& beers for them)
 
 CAD design - see main GeekyDeaks project https://github.com/GeekyDeaks/g29-load-cell.
 
-
 # HX711 Load cell amplifier
 
 Input Pins (from Load Cells):
@@ -87,7 +86,7 @@ The hx711.h library file details the .begin command having a gain parameter. If 
 		// The library default is "128" (Channel A).
 		void begin(byte dout, byte pd_sck, byte gain = 128);
 		
-If the load cell doesn't perform as expected, switch around either: A+ with A- (red wires) or the E+ with E-. (Either option is doing the same thing).		
+If the load cell doesn't perform as expected, switch around either: A+ with A- (red wires) or E+ with E-. (Either option is doing the same thing).		
 
 Useful Info:
 
@@ -133,13 +132,13 @@ https://provideyourown.com/2011/analogwrite-convert-pwm-to-voltage/
 
 Requires USB power,so useful to have a PC close to Pedals for (programming and power)
 
-Use any of the Data pins to receive the HX711 CLK and Data signals (any two of the 18 "Blue" pins on link below). In this project pin15 was used for Data, pin14 for CLK.
+Use any of the Data pins to receive the HX711 CLK and Data signals (any two of the 18 "Blue" pins on link below). Originally in this project pin15 was used for Data, pin14 for CLK.
 
 https://learn.sparkfun.com/tutorials/pro-micro--fio-v3-hookup-guide/hardware-overview-pro-micro
 
 The get_value data received from the HX711 to pin15, when pressing down really hard on the Load cell(s) is the magnitude of 1,000,000. To make thing easier and arbitrary scalar of 1100 was used.
 
-Use any of the 5x PWM pins to output the PWM "voltage" out to the low pass filter (any of the 5 "red tick" pins on the link above). This project used pin10.
+Use any of the 5x PWM pins to output the PWM "voltage" out to the low pass filter (any of the 5 "red tick" pins on the link above). Originally this project used pin10 & timer1.
 
 It was determined that PWM(255) wasn't 5v,it was 4.7v (Pro Micro Voltage drop due to onboard circuitry). This resulted in calculations being base as 
 
@@ -153,13 +152,9 @@ PWM(240) = 3.1v
 
 PWM(147) = 1.9v
 
+Note: be careful of the USB connector, Unfortunately it doesn't take much to knock it off.
 
-
-
-Note: be careful of the USB connector, Unfortunately it doesn't take much to knock it off
-
-
-# Currently investigating running the 5v 16MHz Pro Micro at 3.3v 8MHz. so the project can be powered by the G29.......
+# Currently investigating running the 5v 16MHz Pro Micro at 3.3v 8MHz. so the project can be powered by the G29 wheel.......
 
 Atmega32u4 Datasheet:
 
@@ -167,9 +162,9 @@ _6.2.1Default Clock Source ATmega16U4 and ATmega32U4The device is shipped with L
 
 This equates to the 32u4 lfuses, by default, being set to 0x5E.
 
-The Arduino Pro Micro boards have their own 16MHz oscillator, so as far as the 32u4 is concerned its oscillator is external.
+The Arduino Pro Micro boards have their own 16MHz oscillator, so as far as the 32u4 is concerned it's oscillator is external.
 
-Online fuse calculators calculate 0xff to be ext Oscillator, 8MHz , startup 16k +65ms , from the datasheet...
+Online fuse calculators calculate detail 0xff to be "ext Oscillator, 8MHz , startup 16k +65ms" , from the datasheet...
 
 lfuse 0xff:
 
@@ -182,11 +177,9 @@ CKOUT is 1 - Clock Out/routed - off.
 CKDIV8 is 1 - Divide clock by 8 off.
 
 
-# TBC: 
-
+# TBC: Running Board @ 3.3v
 
 Could simply be a case of creating a new Menu Option in the Board.txt. (Or using cmdline avrdude) with
-
 
 **Fuses set as:**
 
@@ -206,7 +199,7 @@ f_cpu = 8000000L
 
 These menu settings should set the "bootloader" speeds for the lower 3.3 voltage @  8Mhz and specify the "compiler/cpu speed"
 
-The board, once booted, is still running at 16MHz (fuses only specified the bootload settings). So in the Sketch , set the boards freq to be 8Mhz with the following :
+The board, once booted, is still running at 16MHz (fuses only specify the bootload settings). So in the Sketch , set the boards freq to be 8Mhz with the following :
 
 in the sketch header
 
@@ -221,30 +214,29 @@ and putting in setup() :
 
 # Some Results
 
-Incorrect Specifying f_cpu = 2000000L in the in IDE/boards.txt  menu option failed to upload to the board giving the following error
+Incorrectly Specifying f_cpu = 2000000L in the in IDE/boards.txt  menu option failed to upload to the board giving the following error
 
 **USBCore.cpp:679:2: error: #error "Clock rate of F_CPU not supported"**
 
 Changed to 8000000L - Upload worked OK.
 
-Note: Changing the F_CPU from 16000000L will knock out the USB port (if one is present)
+Note: Changing the F_CPU from 16000000L will knock out the USB port (if one is still present!)
 
+TESTING with 5v Board at 16MHZ as USB still required for monitoring\development.
 
-TESTING with 5v Board at 16MHZ as USB still required for monitoring.
-
-With just pedals connected up to  HX711 and Pro Micro, the lpf, at rest, is kicking out 3.1v due to analogWrite(168). 
+With just pedals connected up to the HX711 and Pro Micro, the lpf (at pedal rest/off), is kicking out 3.1v due to analogWrite(168). 
 
 Previously, running with two load cells and a lpf - there were no issues, other than flicker of the brake application.
 
-The sketch code, after arbitrary scaling was applied was reading from the hx711, on full brake, around 700-900 (before being inverted).
+The sketch code, after arbitrary scaling was applied was reading, from the hx711, on full brake, around 700-900 (before being inverted).
 
-Now, with one load cell and the same sketch and scaling, hx711 is now reading 120-200 (before being inverted) with the same force as before being applied. The Sketch has been modified to accommodate this and with a multi-meter hooked up a range from 3.1v-1.9v can be seen.
+Now, with one load cell and the same sketch and scaling, the hx711 is now reading 120-200 (before being inverted) with the same\similar force as before being applied. The Sketch has been modified to accommodate this and with a multi-meter hooked up a range from 3.1v-1.9v can be seen.
 
 Two outstanding issues/problems are now present:
 
 1. Setting the PWM clock to 32Khz to overcome the brake flicker, has changed the PWM(168) lpf voltage from 3.1v @ 490hz to 3.56v
 
-The pulse duty cycle isn't changing (50%) so didn't expect an average voltage change due to a change in timer frequency.
+I'm not aware that the pulse duty cycle is changing (50%) so didn't expect an average voltage change due to a change in timer frequency.
 
 ATMega 32u4 data sheet specifies the following: _16-bit Timers/Counters (Timer/Counter1 and Timer/Counter3)_
 
@@ -254,15 +246,15 @@ So timer1 default PWM freq (@16MHZ) = 16000000/64/512 = 489Hz.
 
 512 = 2x256 (up and down counter for phase correct PWM)
 
-Setting No prescalar (div 1): timer1 PWM @ f_CPU 16KHz = 32MHz (16000000/1/512) or at  f_CPU 8KHz = 15.6KHz (8000000/1/512)
+Setting No prescalar (div 1): timer1 PWM @ f_CPU 16MHz = 32KHz (16000000/1/512) or at  f_CPU 8MHz = 15.6KHz (8000000/1/512)
   
 `TCCR1B = (TCCR1B & 0b11111000) | 0b00000001;`
 
-The above MASKS off the 5 MSB's of TCCR1B , clears the lowest 3 LSB's (0b11111000) using the & (AND) and then sets the LSB#1 0b00000001 using |(or). With 0bxxxxx001 being div1: no prescalar. 0bxxxxx010 is div8 prescalar
+The above MASKS off the 5 MSB's of TCCR1B , clears the lowest 3 LSB's (0b11111000) using the & (AND) and then sets the LSB#1 0b00000001 using |(or). With 0bxxxxx001 being div1: no prescalar. 0bxxxxx010 would set a div8 prescalar
 
 Further testing below shows increased output voltage for higher Timer1 PWM frequency Using 4.7v supply, with output on Pin9.
 
-PWM value_______490hz _______15Khz
+PWM value_______490hz _______32Khz
 
 127________________2.34v________?
 
@@ -276,7 +268,7 @@ PWM value_______490hz _______15Khz
 
 Trying a slower 7.8KHz freq rather than 32KHz for timer1:
 
-Set div 8, Fast PWM: Timer1 @ 16KHz = 7.8KHz (16000000/8/256) or at 8KHz = 3.9KHz (8000000/8/256). 
+Set prescalar to div 8, Fast PWM: Timer1 @ 16MHz = 7.8KHz (16000000/8/256) or at 8MHz = 3.9KHz (8000000/8/256). 
 
 FAST PWM only counts one way (256). Therefore it's twice as fast as for Phase Correct PWM with the same prescalar.
 
