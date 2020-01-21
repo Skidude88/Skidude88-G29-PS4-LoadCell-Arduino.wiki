@@ -246,9 +246,7 @@ Two outstanding issues/problems are now present:
 
 The pulse duty cycle isn't changing (50%) so didn't expect an average voltage change due to a change in timer frequency.
 
-ATMega 32u4 data sheet specifies the following:
-
-16-bit Timers/Counters (Timer/Counter1 and Timer/Counter3)
+ATMega 32u4 data sheet specifies the following: _16-bit Timers/Counters (Timer/Counter1 and Timer/Counter3)_
 
 By default the init cmd sets the Timer1 Prescalar to div 64. This was determined by examining the **hardware/arduino/avr/cores/arduino/wiring.c** library code.
 
