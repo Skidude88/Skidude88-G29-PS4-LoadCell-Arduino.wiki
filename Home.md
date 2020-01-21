@@ -254,7 +254,7 @@ So timer1 default PWM freq (@16MHZ) = 16000000/64/512 = 489Hz.
 
 512 = 2x256 (up and down counter for phase correct PWM)
 
-Setting No prescalar (div 1): timer1 PWM @ 16KHz = 32MHz (16000000/1/512)  at 8KHz = 15.6KHz (8000000/1/512)
+Setting No prescalar (div 1): timer1 PWM @ f_CPU 16KHz = 32MHz (16000000/1/512) or at  f_CPU 8KHz = 15.6KHz (8000000/1/512)
   
 `TCCR1B = (TCCR1B & 0b11111000) | 0b00000001;`
 
