@@ -258,6 +258,8 @@ Setting No prescalar (div 1): timer1 PWM @ f_CPU 16KHz = 32MHz (16000000/1/512) 
   
 `TCCR1B = (TCCR1B & 0b11111000) | 0b00000001;`
 
+The above MASKS off the 5 MSB's, clears the lowest 3 LSB's (0b11111000) and then sets the LSB#1 0b00000001
+
 Further testing below shows increased output voltage for higher Timer1 PWM frequency Using 4.7v supply, with output on Pin9.
 
 PWM value_______490hz _______15Khz
