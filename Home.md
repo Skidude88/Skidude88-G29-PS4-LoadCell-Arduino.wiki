@@ -227,6 +227,8 @@ Incorrect Specifying f_cpu = 2000000L in the in IDE/boards.txt  menu option fail
 
 Changed to 8000000L - Upload worked OK.
 
+Note: Changing the F_CPU from 16000000L will knock out the USB port (if one is present)
+
 
 TESTING with 5v Board at 16MHZ as USB still required for monitoring.
 
