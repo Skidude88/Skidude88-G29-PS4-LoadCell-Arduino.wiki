@@ -147,7 +147,7 @@ It was determined that PWM(255) wasn't 5v,it was 4.7v (Pro Micro Voltage drop du
 
 1.9v - PWM(103) - 100% Brake Pedal
 
-With a 3.3v supply (from G29 Pedal) figures will around:
+With a 3.3v supply (from G29 Pedal) figures will be around:
 
 PWM(240) = 3.1v
 
@@ -232,7 +232,7 @@ Note: Changing the F_CPU from 16000000L will knock out the USB port (if one is p
 
 TESTING with 5v Board at 16MHZ as USB still required for monitoring.
 
-With just pedals connected up to  hx711 and Pro Micro, the lpf, at rest, is kicking out 3.1v. 
+With just pedals connected up to  HX711 and Pro Micro, the lpf, at rest, is kicking out 3.1v due to analogWrite(168). 
 
 Previously, running with two load cells and a lpf - there were no issues, other than flicker of the brake application.
 
