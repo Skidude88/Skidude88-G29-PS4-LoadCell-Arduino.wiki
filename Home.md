@@ -244,6 +244,8 @@ Two outstanding issues/problems are now present:
 
 1. Setting the PWM clock to 32Khz to overcome the brake flicker, has changed the PWM(168) lpf voltage from 3.1v @ 490hz to 3.56v
 
+The pulse duty cycle isn't changing (50%) so didn't expect an average voltage change due to a change in timer frequency.
+
 ATMega 32u4 data sheet specifies the following:
 
 16-bit Timers/Counters (Timer/Counter1 and Timer/Counter3)
