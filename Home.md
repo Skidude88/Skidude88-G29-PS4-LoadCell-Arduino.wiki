@@ -276,7 +276,9 @@ PWM value_______490hz _______15Khz
 
 Trying a slower freq than 32KHz for timer1:
 
-Set div 8, Fast PWM: Timer1 @ 16KHz = 7.8KHz (16000000/8/256) or at 8KHz = 3.9KHz (8000000/8/256)
+Set div 8, Fast PWM: Timer1 @ 16KHz = 7.8KHz (16000000/8/256) or at 8KHz = 3.9KHz (8000000/8/256). 
+
+FAST PWM only counts one way. Therefore it's twice as fast as for Phase Correct PWM with the same scalar.
 
 
 `  TCCR1B = (TCCR1B & 0b11100000) | 0b00001010; // Set 01010 (<LSB)`
