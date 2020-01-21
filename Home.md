@@ -248,10 +248,9 @@ ATMega 32u4 data sheet specifies the following:
 
 16-bit Timers/Counters (Timer/Counter1 and Timer/Counter3)
 
-By default the init cmd sets the Timer1 Prescalar to div 64, so freq (@16MHZ) = 16000000/64/512 =489Hz.
+By default the init cmd sets the Timer1 Prescalar to div 64. This was determined by examining the **hardware/arduino/avr/cores/arduino/wiring.c** library code.
 
-This was determined by examining the **hardware/arduino/avr/cores/arduino/wiring.c** library code.
-
+So timer1 default PWM freq (@16MHZ) = 16000000/64/512 = 489Hz.
 
 512 = 2x256 (up and down counter for phase correct PWM)
 
