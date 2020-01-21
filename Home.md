@@ -258,7 +258,7 @@ Setting No prescalar (div 1): timer1 PWM @ f_CPU 16KHz = 32MHz (16000000/1/512) 
   
 `TCCR1B = (TCCR1B & 0b11111000) | 0b00000001;`
 
-The above MASKS off the 5 MSB's, clears the lowest 3 LSB's (0b11111000) and then sets the LSB#1 0b00000001. with 001 being div1: no prescalar
+The above MASKS off the 5 MSB's of TCCR1B , clears the lowest 3 LSB's (0b11111000) using the & (AND) and then sets the LSB#1 0b00000001 using |(or). With 0bxxxxx001 being div1: no prescalar. 0bxxxxx010 is div8 prescalar
 
 Further testing below shows increased output voltage for higher Timer1 PWM frequency Using 4.7v supply, with output on Pin9.
 
