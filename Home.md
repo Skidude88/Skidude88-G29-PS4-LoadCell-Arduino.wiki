@@ -190,7 +190,7 @@ Could simply be a case of creating a new Menu Option in the Board.txt. (Or using
 
 **Fuses set as:**
 
-lfuse : changed from  0xff -> 0x7f (CKDiv8 set active - a Safe Bootloader Clock fro 3.3v will now be 16/8 = 2MHz instead of 16Mhz)
+lfuse : changed from  0xff -> 0x7f (CKDiv8 set active - a Safe Bootloader Clock for running at 3.3v will now be 16/8 = 2MHz instead of 16Mhz)
 
 hfuse : No change (0xd8)
 
