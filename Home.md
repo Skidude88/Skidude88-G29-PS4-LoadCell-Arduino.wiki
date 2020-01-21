@@ -274,7 +274,7 @@ PWM value_______490hz _______15Khz
 
 225________________4.15v________4.46v
 
-Trying a slower freq than 32KHz for timer1:
+Trying a slower 7.8KHz freq rather than 32KHz for timer1:
 
 Set div 8, Fast PWM: Timer1 @ 16KHz = 7.8KHz (16000000/8/256) or at 8KHz = 3.9KHz (8000000/8/256). 
 
