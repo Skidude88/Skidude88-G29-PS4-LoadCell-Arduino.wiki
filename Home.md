@@ -322,7 +322,7 @@ The Pro Micro requires library Wire.h for the I2C controls
 
 The DACs address is setup with
 
-#define MCP4725_ADDR 0x60
+`#define MCP4725_ADDR 0x60`
 
 The pedal output code was changed from PWM which was 256 intervals, to 4096 (12bit) for the DAC Intervals.
 
@@ -343,8 +343,9 @@ The main loop code calculates the brake% voltage as before (using 4096 as the re
 
 The DAC Value to be output is added to buffer[1] and buffer[2] as follows:
 
-buffer[1] = dacValue >> 4  //Sets the most significant bit values
-buffer[2] = dacValue << 4  //Sets the least significant bit values
+`buffer[1] = dacValue >> 4  //Sets the most significant bit values`
+
+`buffer[2] = dacValue << 4  //Sets the least significant bit values`
 
 The buffer array is then sent to the DAC with:
 
