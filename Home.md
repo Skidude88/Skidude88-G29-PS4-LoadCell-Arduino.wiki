@@ -337,7 +337,7 @@ For Reference with 4.7v supply
 
 In the sketch loop section the 1st Byte (control byte) is configured so the DAC is in "write only" mode : 010
 
-`buffer[0] = 0xb**010**00000`
+`buffer[0] = 0xb01000000`
 
 The main loop code calculates the brake% voltage as before (using 4096 as the resolution rather than PWM's 256) 
 
