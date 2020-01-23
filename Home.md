@@ -16,6 +16,10 @@ Low Pass Filter:
 
 1x Capacitor
 
+or Instead of Low Pass filter
+
+MCP4725 - DAC board
+
 For single load cell configuration:
 
 2x 1k resistors
@@ -286,6 +290,83 @@ http://medesign.seas.upenn.edu/index.php/Guides/MaEvArM-timer1
 
 2. As soon as the brake pedal is connected to the G29 Wheel (Gnd and Signal -pin9) and then the G29 powered from the to PS4 and selected as a game controller, the pin9 voltage drops from 3.1v to 2.66v. This .44v drop, with the pedal at rest means the game brake is applied. I currently can't compensate for this as the intention is to run at 3.3v. Changing the Max pwm output voltage from 3.1v to 3.3v, still only gives an output of 2.8v when connected up to the G29, which is sort of the required 3.1v. 
 
+# MCP4725 DAC Board - Success!!!
+
+Whilst trying to resolve the LPF issues with PWM running at a higher frequency the DAC board Arrived.
+
+Using this in place of the LPF has had a successful outcome after some slight reconfiguring of the Sketch code.
+
+The DAC board is ran using the I2C protocal as a single Slave device. The DAC purchased, by default is set as single Slave device giving it and I2C address of 0x60.
+
+DAC
+
+Pin1  - OUT (Analogue Output)
+
+Pin2 - GND
+
+Pin3 - SCL
+
+Pin4 - SDA
+
+Pin5 - VCC
+
+Pin6 - GND
+
+Connecting up to the Pro Micro Requires Straight through connecting of SCL-SCL and SDA-SDA.
+
+These are on the Pro Micro as Pin2 - SDA & Pin3 - SCL.
+
+The Pro Micro requires library Wire.h for the I2C controls
+
+`#include <Wire.h>`
+
+The DACs address is setup with
+
+#define MCP4725_ADDR 0x60
+
+The pedal output code was changed from PWM which was 256 intervals, to 4096 (12bit) for the DAC Intervals.
+
+For Reference with 4.7v supply 
+
+3.1v - 2703
+1.9v - 1638
+
+3 Bytes are required to write the value the DAC is to output as a voltage. A 3 byte Array is configured in the Sketch header.
+
+`byte buffer[3]`
+
+In the sketch loop section the 1st Byte (control byte) is configured so the DAC is in "write only" mode : 010
+
+`buffer[0] = 0xb01000000`
+
+The main loop code calculates the brake% voltage as before (using 4096 as the resolution rather than PWM's 256) 
+
+The DAC Value to be output is added to buffer[1] and buffer[2] as follows:
+
+buffer[1] = dacValue >> 4  //Sets the most significant bit values
+buffer[2] = daValue << 4  //Sets the least significant bit values
+
+The buffer array is then sent to the DAC with:
+
+`Wire.beginTransmission(MCP4725_ADDR);`
+
+`Wire.write(buffer[0]); //Sends the control byte to I2C`
+
+`Wire.write(buffer[1]); //Sends the MSB to IC2`
+
+`Wire.write(buffer[2]); // Sends the LSB to IC2`
+
+`Wire.endTransmission; `
+
+
+
+
+
+
+
+
+Useful info:
+https://learn.sparkfun.com/tutorials/mcp4725-digital-to-analog-converter-hookup-guide/all
 
 # Useful Links:
 
