@@ -337,14 +337,14 @@ For Reference with 4.7v supply
 
 In the sketch loop section the 1st Byte (control byte) is configured so the DAC is in "write only" mode : 010
 
-`buffer[0] = 0xb01000000`
+`buffer[0] = 0xb**010**00000`
 
 The main loop code calculates the brake% voltage as before (using 4096 as the resolution rather than PWM's 256) 
 
 The DAC Value to be output is added to buffer[1] and buffer[2] as follows:
 
 buffer[1] = dacValue >> 4  //Sets the most significant bit values
-buffer[2] = daValue << 4  //Sets the least significant bit values
+buffer[2] = dacValue << 4  //Sets the least significant bit values
 
 The buffer array is then sent to the DAC with:
 
@@ -358,9 +358,9 @@ The buffer array is then sent to the DAC with:
 
 `Wire.endTransmission; `
 
+The MCP4725 can run at 100Kbps/KHz (by default) or 400Kbps/KHz. 
 
-
-
+Running at 100 seems to be OK in GTS.
 
 
 
