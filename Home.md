@@ -363,6 +363,9 @@ The MCP4725 can run at 100Kbps/KHz (by default) or 400Kbps/KHz.
 
 Running at 100 seems to be OK in GTS.
 
+Sketch code has now been modified, after determining that the internal Pedal rod wasn't set right and the top nut was hitting the top of the 3d Printed cylinder, preventing the rod fully pushing down on the Load cell. By effectively making the rod longer, the load cell is HX7100 now outputs values in the range of 1650000, which with the arbitrary scaling of 1100,the sketch code is now working up to a max value of -1500 rather the -120 that had previously been for the single cell setup and -750 for the original dual cell setup.
+
+
 
 
 
