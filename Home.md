@@ -31,6 +31,8 @@ CAD design - see main GeekyDeaks project https://github.com/GeekyDeaks/g29-load-
 
 # HX711 Load cell amplifier
 
+![HX711](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/HX711.JPG)
+
 Input Pins (from Load Cells):
 
 E+ (Excite +)
@@ -234,11 +236,12 @@ Now, with one load cell and the same sketch and scaling, the hx711 is now readin
 
 GeekyDeaks ran a quick PWM test using the LPF Capacitor and Resistor on a Scope, and determined that it was doing naff all at 490Hz (timer1 freq), but just enough for the Playstation to accept as a voltage.
 
-<SCOPE DIAGRAM HERE 490HZ>
+![490Hz PWM](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/pwm%20490.jpg)
+
 
 Resolve the flicker by either increasing the Timer1 frequency from  490Hz to something considerably higher, or change the LPF component values.
 
-<SCOPE DIAGRAM HERE 15KHZ>
+![15Khz PWM](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/pwm%2015khz.jpg)
 
 ATMega 32u4 data sheet specifies the following: _16-bit Timers/Counters (Timer/Counter1 and Timer/Counter3)_
 
@@ -295,6 +298,8 @@ http://medesign.seas.upenn.edu/index.php/Guides/MaEvArM-timer1
 
 
 # MCP4725 DAC Board - Success!!!
+
+![MCP4725 DAC](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/MCP4725.JPG)
 
 Whilst trying to resolve the LPF issues with PWM running at a higher frequency the DAC board arrived.
 
@@ -378,9 +383,9 @@ Running at 100 seems to be OK in GTS.
 
 Sketch code has now been modified, after determining that the internal Pedal rod wasn't set right and the top nut was hitting the top of the 3d Printed cylinder, preventing the rod fully pushing down on the Load cell. By effectively making the rod longer, the load cell is HX7100 now outputs values in the range of 1650000, which with the arbitrary scaling of 1100,the sketch code is now working up to a max value of -1500 rather the -120 that had previously been for the single cell setup and -750 for the original dual cell setup.
 
+![Schematic](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/ProMicro-HX711-MCP4725DAC-Single.png)
 
-
-
+![Project Board](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/Project%20Board%20b.jpg)
 
 Useful info:
 https://learn.sparkfun.com/tutorials/mcp4725-digital-to-analog-converter-hookup-guide/all
