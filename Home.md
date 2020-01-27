@@ -2,7 +2,7 @@ Welcome to the Skidude88-G29-PS4-LoadCell-Arduino wiki!
 
 # Initial Shopping List:
 
-Arduino Pro Micro - Ideally 3.3v version. This project used the 5v version board as a "proof of theory".
+Arduino Pro Micro - Ideally 3.3v version. This project Initially used the 5v version board as a "proof of theory". Then a 5v Board with the USB broken off, running the sketch at 3.3v 8Khz
 
 'Bathroom Scales' style Load Cell(s)
 
