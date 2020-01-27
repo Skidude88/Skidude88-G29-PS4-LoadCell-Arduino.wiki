@@ -158,7 +158,7 @@ PWM(147) = 1.9v
 
 Note: be careful of the USB connector, Unfortunately it doesn't take much to knock it off.
 
-# Currently investigating running the 5v 16MHz Pro Micro at 3.3v 8MHz. so the project can be powered by the G29 wheel.......
+# Running the 5v 16MHz Pro Micro at 3.3v 8MHz. so the project can be powered by the G29 wheel.......
 
 Atmega32u4 Datasheet:
 
@@ -181,9 +181,9 @@ CKOUT is 1 - Clock Out/routed - off.
 CKDIV8 is 1 - Divide clock by 8 off.
 
 
-# TBC: Running Board @ 3.3v
+# Running the 5v Board @ 3.3v
 
-Could simply be a case of creating a new Menu Option in the Board.txt. (Or using cmdline avrdude) with
+Create a new Menu Option in the Board.txt. 
 
 **Fuses set as:**
 
@@ -215,16 +215,10 @@ and putting in setup() :
 
 `clock_prescale_set(clock_div_2);`
 
-
-# Some Results
-
-Incorrectly Specifying f_cpu = 2000000L in the in IDE/boards.txt  menu option failed to upload to the board giving the following error
-
-**USBCore.cpp:679:2: error: #error "Clock rate of F_CPU not supported"**
-
-Changed to 8000000L - Upload worked OK.
-
 Note: Changing the F_CPU from 16000000L will knock out the USB port (if one is still present!)
+
+I used a 2nd Pro Micro (running at 5v  with a USB port) to develop the sketch code and then use as an ISP to upload the 3.3v Code to the Board that doesn't have a USB port.
+
 
 TESTING with 5v Board at 16MHZ as USB still required for monitoring\development.
 
@@ -236,11 +230,15 @@ The sketch code, after arbitrary scaling was applied was reading, from the hx711
 
 Now, with one load cell and the same sketch and scaling, the hx711 is now reading 120-200 (before being inverted) with the same\similar force as before being applied. The Sketch has been modified to accommodate this and with a multi-meter hooked up a range from 3.1v-1.9v can be seen.
 
-Two outstanding issues/problems are now present:
+# Resolving Brake Flickerb from LPF
 
-1. Setting the PWM clock to 32Khz to overcome the brake flicker, has changed the PWM(168) lpf voltage from 3.1v @ 490hz to 3.56v
+GeekyDeaks ran a quick PWM test using the LPF Capacitor and Resistor on a Scope, and determined that it was doing naff all at 490Hz (timer1 freq), but just enough for the Playstation to accept as a voltage.
 
-With the same duty cycle 65.88% (168/255) didn't expect an average voltage change due to a change in timer frequency.
+<SCOPE DIAGRAM HERE 490HZ>
+
+Resolve the flicker by either increasing the Timer1 frequency from  490Hz to something considerably higher, or change the LPF component values.
+
+<SCOPE DIAGRAM HERE 15KHZ>
 
 ATMega 32u4 data sheet specifies the following: _16-bit Timers/Counters (Timer/Counter1 and Timer/Counter3)_
 
@@ -270,6 +268,11 @@ PWM value_______490hz _______32Khz
 
 225________________4.15v________4.46v
 
+
+Setting the PWM clock to 32Khz to overcome the brake flicker, has changed the PWM(168) lpf voltage from 3.1v @ 490hz to 3.56v
+
+With the same duty cycle 65.88% (168/255) didn't expect an average voltage change due to a change in timer frequency.
+
 Trying a slower 7.8KHz freq rather than 32KHz for timer1:
 
 Set prescalar to div 8, Fast PWM: Timer1 @ 16MHz = 7.8KHz (16000000/8/256) or at 8MHz = 3.9KHz (8000000/8/256). 
@@ -283,16 +286,17 @@ FAST PWM only counts one way (256). Therefore it's twice as fast as for Phase Co
 
 Output for PWM(168) = 3.52v - Still higher than the expected\required 3.1v
 
+From the Scope images above, it can be seen that the RMS value varies from the Average Volt (Vdc) - this accounts for the different voltage output for the same Duty Cycle at different PWM Timer Frequencies. The Sketch Formula could be modified to take the timer frequency into consideration.
+
 
 https://playground.arduino.cc/Main/TimerPWMCheatsheet/
 
 http://medesign.seas.upenn.edu/index.php/Guides/MaEvArM-timer1
 
-2. As soon as the brake pedal is connected to the G29 Wheel (Gnd and Signal -pin9) and then the G29 powered from the to PS4 and selected as a game controller, the pin9 voltage drops from 3.1v to 2.66v. This .44v drop, with the pedal at rest means the game brake is applied. I currently can't compensate for this as the intention is to run at 3.3v. Changing the Max pwm output voltage from 3.1v to 3.3v, still only gives an output of 2.8v when connected up to the G29, which is sort of the required 3.1v. 
 
 # MCP4725 DAC Board - Success!!!
 
-Whilst trying to resolve the LPF issues with PWM running at a higher frequency the DAC board Arrived.
+Whilst trying to resolve the LPF issues with PWM running at a higher frequency the DAC board arrived.
 
 Using this in place of the LPF has had a successful outcome after some slight reconfiguring of the Sketch code.
 
@@ -324,12 +328,21 @@ The DACs address is setup with
 
 `#define MCP4725_ADDR 0x60`
 
-The pedal output code was changed from PWM which was 256 intervals, to 4096 (12bit) for the DAC Intervals.
+The pedal output code was changed from using PWM which was 256 intervals, to I2C  with 4096 (12bit) for the DAC Intervals.
 
 For Reference with 4.7v supply 
 
 3.1v - 2703
+
 1.9v - 1638
+
+or with a 3.3v supply:
+
+3.1v - 3848
+
+1.9v - 2358
+
+
 
 3 Bytes are required to write the value the DAC is to output as a voltage. A 3 byte Array is configured in the Sketch header.
 
