@@ -387,6 +387,8 @@ Sketch code has now been modified, after determining that the internal Pedal rod
 
 ![Project Board](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/Project%20Board%20b.jpg)
 
+![Project Board with Master IPS and Slave Pro Micros](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/Project%20Board%20with%20IPS%20a.jpg)
+
 Useful info:
 https://learn.sparkfun.com/tutorials/mcp4725-digital-to-analog-converter-hookup-guide/all
 
