@@ -228,9 +228,9 @@ Previously, running with two load cells and a lpf - there were no issues, other 
 
 The sketch code, after arbitrary scaling was applied was reading, from the hx711, on full brake, around 700-900 (before being inverted).
 
-Now, with one load cell and the same sketch and scaling, the hx711 is now reading 120-200 (before being inverted) with the same\similar force as before being applied. The Sketch has been modified to accommodate this and with a multi-meter hooked up a range from 3.1v-1.9v can be seen.
+Now, with one load cell and the same sketch and scaling, the hx711 is now reading 1000-1500 (before being inverted) with the same\similar force as before being applied. The Sketch has been modified to accommodate this and with a multi-meter hooked up a range from 3.1v-1.9v can be seen.
 
-# Resolving Brake Flickerb from LPF
+# Resolving Brake Flicker from LPF
 
 GeekyDeaks ran a quick PWM test using the LPF Capacitor and Resistor on a Scope, and determined that it was doing naff all at 490Hz (timer1 freq), but just enough for the Playstation to accept as a voltage.
 
