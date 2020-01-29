@@ -11,6 +11,8 @@
 # PCB for Analogue Project - Multi Purpose PCB Dual & Single 3Wire Load Cell (Combined)
 ![Final PCB Dual Purpose 1 or 2 Load Cells](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/Final%20PCB.JPG)
 
+The above PCB artwork was created using Free Version of Eagle\AutoDesk software. See https://github.com/GeekyDeaks/g29-load-cell
+
 # PCB Requirements:
 
 * *Copper Board
