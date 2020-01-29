@@ -2,11 +2,13 @@ Welcome to the Skidude88-G29-PS4-LoadCell-Arduino wiki!
 
 # Initial Shopping List:
 
-Arduino Pro Micro - Ideally 3.3v version. This project Initially used the 5v version board as a "proof of theory". Then a 5v Board with the USB broken off, running the sketch at 3.3v 8Khz
+Arduino Pro Micro - Ideally 3.3v version. This project Initially used the 5v version board as a "proof of theory". Then a 5v Board with the USB broken off, running the sketch at 3.3v 8Khz - Approx £3 on Ebay (China)
+
+
 
 'Bathroom Scales' style Load Cell(s)
 
-Load Cell Amplifier : HX711
+Load Cell Amplifier : HX711 - 4x Load Cells and HX711 Bundle, Approx £3 on Ebay (China)
 
 # Further Requirements
 
@@ -18,7 +20,7 @@ Low Pass Filter:
 
 or Instead of Low Pass filter
 
-MCP4725 - DAC board
+MCP4725 - DAC board - Approx £2 on Ebay (China)
 
 For single load cell configuration:
 
