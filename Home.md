@@ -172,7 +172,7 @@ This equates to the 32u4 lfuses, by default, being set to 0x5E.
 
 The Arduino Pro Micro boards have their own 16MHz oscillator, so as far as the 32u4 is concerned it's oscillator is external.
 
-Online fuse calculators calculate detail 0xff to be "ext Oscillator, 8MHz , startup 16k +65ms" , from the datasheet...
+Online fuse calculators detail 0xff to be "ext Oscillator, 8MHz , startup 16k +65ms" , from the datasheet...
 
 lfuse 0xff:
 
@@ -221,10 +221,10 @@ and putting in setup() :
 
 Note: Changing the F_CPU from 16000000L will knock out the USB port (if one is still present!)
 
-I used a 2nd Pro Micro (running at 5v  with a USB port) to develop the sketch code and then use as an ISP to upload the 3.3v Code to the Board that doesn't have a USB port.
+I used a 2nd Pro Micro (running at 5v  with a USB port) to develop the sketch code and then use it as an ISP to upload the 3.3v Code to the Board that doesn't have a USB port.
 
 
-TESTING with 5v Board at 16MHZ as USB still required for monitoring\development.
+## TESTING with 5v Board at 16MHZ as USB still required for monitoring\development.
 
 With just pedals connected up to the HX711 and Pro Micro, the lpf (at pedal rest/off), is kicking out 3.1v due to analogWrite(168). 
 
