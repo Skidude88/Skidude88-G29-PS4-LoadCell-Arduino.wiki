@@ -388,6 +388,9 @@ Running at 100 seems to be OK in GTS.
 
 Sketch code has now been modified, after determining that the internal Pedal rod wasn't set right and the top nut was hitting the top of the 3D Printed cylinder, preventing the rod fully pushing down on the Load cell. By effectively making the rod longer, the load cell & HX711 now output values in the range of 1650000, which with the arbitrary scaling of 1100,the sketch code is now working up to a max value of -1500 rather the -120 that had previously been for the single cell setup and -750 for the original dual cell setup.
 
+Useful info:
+https://learn.sparkfun.com/tutorials/mcp4725-digital-to-analog-converter-hookup-guide/all
+
 ![Schematic](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/ProMicro-HX711-MCP4725DAC-Single.png)
 
 ![Project Board](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/Project%20Board%20b.jpg)
@@ -396,10 +399,6 @@ Sketch code has now been modified, after determining that the internal Pedal rod
 
 ## Running Logitech G29 Pedal with Just Brake and Throttle Pedals
 ![Digital DIY Load Cell](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/Pedal%20Digital%20s.jpg)
-
-
-Useful info:
-https://learn.sparkfun.com/tutorials/mcp4725-digital-to-analog-converter-hookup-guide/all
 
 # Useful Links:
 
