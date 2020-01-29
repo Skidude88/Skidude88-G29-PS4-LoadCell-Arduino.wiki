@@ -23,13 +23,19 @@
 
 * Laser Printer.
 
-* Toner Transfer Paper (or Photo paper or even a Glossy Magazine & Nail Polish Remover).
+* Toner Transfer Paper 
+
+(or Photo paper or even a Glossy Magazine & Nail Polish Remover).
+
+https://www.youtube.com/watch?v=cVhSCEPINpM
 
 * IsoProp.
 
 * Flux.
 
 * Soldering iron.
+
+* Old iron.
 
 *In the absence of any of the above, befriend a TVR owner who has had to remake their door and lighting cards and has the required kit already!
 
