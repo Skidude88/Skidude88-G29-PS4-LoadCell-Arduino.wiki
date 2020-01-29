@@ -51,4 +51,5 @@ Process is simply:
 8. Flux up the pads
 9. Solder components
 
-
+## Running Logitech G29 Pedal with Just Brake and Throttle Pedals
+![Analogue DIY Load Cell](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/Pedal%20Analogue%20s.jpg)
