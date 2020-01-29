@@ -236,7 +236,7 @@ Now, with one load cell and the same sketch and scaling, the hx711 is now readin
 
 # Resolving Brake Flicker from LPF
 
-GeekyDeaks ran a quick PWM test using the LPF Capacitor and Resistor on a Scope, and determined that it was doing naff all at 490Hz (timer1 freq), but just enough for the Playstation to accept as a voltage.
+GeekyDeaks ran a quick PWM test using the LPF Capacitor and Resistor on a Scope, and determined that it was doing naff all at 490Hz (timer1 freq), but just enough for the Playstation to accept as a voltage. Both images below running at a PW duty cycle of 66% (168/255).
 
 ![490Hz PWM](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/pwm%20490.jpg)
 
