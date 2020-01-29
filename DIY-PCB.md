@@ -10,3 +10,39 @@
 
 # PCB for Analogue Project - Multi Purpose PCB Dual & Single 3Wire Load Cell (Combined)
 ![Final PCB Dual Purpose 1 or 2 Load Cells](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/Final%20PCB.JPG)
+
+# PCB Requirements:
+
+* *Copper Board
+
+* *Ferric Chloride 
+
+* Nitrile disposable gloves.
+
+* Scouring Sponge.
+
+* Laser Printer.
+
+* Toner Transfer Paper (or Photo paper or even a Glossy Magazine & Nail Polish Remover).
+
+* IsoProp.
+
+* Flux.
+
+* Soldering iron.
+
+*In the absence of any of the above, befriend a TVR owner who has had to remake their door and lighting cards and has the required kit already!
+
+Process is simply:
+
+1. Print the PCB artwork.
+2. Clean copper board thoroughly with IsoProp.
+3. Iron artwork on to copper board for approx 10 Mins.
+4. Soak in water to separate toner from Paper.
+5. Pour a small amount of Ferric Chloride on to a sponge scourer and gently rub board for 5-10 mins
+6. Clean the toner from board tracks.
+7. Drill out the pads with .8mm bit
+8. Flux up the pads
+9. Solder components
+
+
