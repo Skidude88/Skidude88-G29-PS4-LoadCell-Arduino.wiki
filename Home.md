@@ -262,41 +262,6 @@ Setting No prescalar (div 1): timer1 PWM @ f_CPU 16MHz = 32KHz (16000000/1/512) 
 
 The above MASKS off the 5 MSB's of TCCR1B , clears the lowest 3 LSB's (0b11111000) using the & (AND) and then sets the LSB#1 0b00000001 using |(or). With 0bxxxxx001 being div1: no prescalar. 0bxxxxx010 would set a div8 prescalar
 
-Further testing below shows increased output voltage for higher Timer1 PWM frequency Using 4.7v supply, with output on Pin9.
-
-PWM value_______490hz _______32Khz
-
-127________________2.34v________?
-
-150________________2.76v________3.11v              
-
-168________________3.10v________3.59v 
-
-190________________3.50v________4v
-
-225________________4.15v________4.46v
-
-
-Setting the PWM clock to 32Khz to overcome the brake flicker, has changed the PWM(168) lpf voltage from 3.1v @ 490hz to 3.56v
-
-With the same duty cycle 65.88% (168/255) didn't expect an average voltage change due to a change in timer frequency.
-
-Trying a slower 7.8KHz freq rather than 32KHz for timer1:
-
-Set prescalar to div 8, Fast PWM: Timer1 @ 16MHz = 7.8KHz (16000000/8/256) or at 8MHz = 3.9KHz (8000000/8/256). 
-
-FAST PWM only counts one way (256). Therefore it's twice as fast as for Phase Correct PWM with the same prescalar.
-
-
-`  TCCR1B = (TCCR1B & 0b11100000) | 0b00001010; // Set 01010 (<LSB)`
-
-`  TCCR1A = (TCCR1A & 0b11111100) | 0b00000001;   //Set 01 (<LSB)`
-
-Output for PWM(168) = 3.52v - Still higher than the expected\required 3.1v
-
-From the Scope images above, it can be seen that the RMS value varies from the Average Volt (Vdc) - this accounts for the different voltage output for the same Duty Cycle at different PWM Timer Frequencies. The Sketch Formula could be modified to take the timer frequency into consideration.
-
-
 https://playground.arduino.cc/Main/TimerPWMCheatsheet/
 
 http://medesign.seas.upenn.edu/index.php/Guides/MaEvArM-timer1
