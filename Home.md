@@ -239,14 +239,8 @@ Now, with one load cell and the same sketch and scaling, the hx711 is now readin
 
 # Resolving Brake Flicker from LPF
 
-GeekyDeaks ran a quick PWM test using the LPF Capacitor and Resistor on a Scope, and determined that it was doing naff all at 490Hz (timer1 freq), but just enough for the Playstation to accept as a voltage. Both images below running at a PW duty cycle of 66% (168/255).
+Either increasing the Timer1 frequency from  490Hz to something considerably higher, or change the LPF component values.
 
-![490Hz PWM](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/pwm%20490.jpg)
-
-
-Resolve the flicker by either increasing the Timer1 frequency from  490Hz to something considerably higher, or change the LPF component values.
-
-![15Khz PWM](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/pwm%2015khz.jpg)
 
 ATMega 32u4 data sheet specifies the following: _16-bit Timers/Counters (Timer/Counter1 and Timer/Counter3)_
 
