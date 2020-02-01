@@ -157,9 +157,9 @@ It was determined that PWM(255) wasn't 5v,it was 4.7v (Pro Micro Voltage drop du
 
 With a 3.3v supply (from G29 Pedal) figures will be around:
 
-PWM(240) = 3.1v
+PWM(240),94.1% DutyCycle = 3.1v
 
-PWM(147) = 1.9v
+PWM(147), 57.6% DutyCycle = 1.9v
 
 Note: be careful of the USB connector, Unfortunately it doesn't take much to knock it off.
 
@@ -253,7 +253,7 @@ and
 
 ![1.9v out 150 duty 3.42v for timer1 @ 15Khz](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/150duty_15kHz.bmp)
 
-Note there is a increase in voltage required  to get the same 1.9v ouput at the higher frequency
+*Note the scopes results show there is a increase in voltage required to get the same 1.9v output at the higher frequency. Put another way, there would probably need to be some sketch code adjustment when running the timer1 at a higher frequency to get the desired PWM&LPF output values between 1.9v and 3.1v as duty cycles between 57.6% & 94.1% will be slightly out.
 
 ATMega 32u4 data sheet specifies the following: _16-bit Timers/Counters (Timer/Counter1 and Timer/Counter3)_
 
@@ -267,7 +267,7 @@ Setting No prescalar (div 1): timer1 PWM @ f_CPU 16MHz = 32KHz (16000000/1/512) 
   
 `TCCR1B = (TCCR1B & 0b11111000) | 0b00000001;`
 
-The above MASKS off the 5 MSB's of TCCR1B , clears the lowest 3 LSB's (0b11111000) using the & (AND) and then sets the LSB#1 0b00000001 using |(or). With 0bxxxxx001 being div1: no prescalar. 0bxxxxx010 would set a div8 prescalar
+The above MASKs off the 5 MSB's of TCCR1B , clears the lowest 3 LSB's (0b11111000) using the & (AND) and then sets the LSB#1 0b00000001 using |(or). With 0bxxxxx001 being div1: no prescalar. 0bxxxxx010 would set a div8 prescalar
 
 https://playground.arduino.cc/Main/TimerPWMCheatsheet/
 
