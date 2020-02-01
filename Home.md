@@ -241,6 +241,19 @@ Now, with one load cell and the same sketch and scaling, the hx711 is now readin
 
 Either increasing the Timer1 frequency from  490Hz to something considerably higher, or change the LPF component values.
 
+GeekyDeaks ran some quick scope tests throught the LPF, simulating the Pro Micro Board running at 8KHz,3.3v, with the default timer1 running at 245Hz (8000000/64/512) and then with an increased timer1 freq 15.6Khz (800000/1/512) for 1.9v output (break fully on) - See Timer Info and Formulas below diagrams.
+
+1.9v output 150 duty, input 3.3v for timer1 @ 245Hz 
+
+![1.9v out 150 duty of 3.3v for timer1 @ 245Hz ](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/150duty_245Hz.bmp)
+
+and
+
+1.9v output 150 duty, input 3.42v for timer1 @ 15Khz
+
+![1.9v out 150 duty 3.42v for timer1 @ 15Khz](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/150duty_15kHz.bmp)
+
+Note there is a increase in voltage required  to get the same 1.9v ouput at the higher frequency
 
 ATMega 32u4 data sheet specifies the following: _16-bit Timers/Counters (Timer/Counter1 and Timer/Counter3)_
 
