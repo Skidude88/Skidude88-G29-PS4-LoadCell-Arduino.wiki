@@ -145,7 +145,7 @@ Use any of the Data pins to receive the HX711 CLK and Data signals (any two of t
 
 https://learn.sparkfun.com/tutorials/pro-micro--fio-v3-hookup-guide/hardware-overview-pro-micro
 
-The get_value data received from the HX711 to pin15, when pressing down really hard on the Load cell(s) is the magnitude of 1,000,000. To make thing easier and arbitrary scalar of 1100 was used.
+The get_value data received from the HX711 to pin15, when pressing down really hard on the Load cell(s) is the magnitude of 1,000,000. To make thing easier an arbitrary scalar of 1100 was used.
 
 Use any of the 5x PWM pins to output the PWM "voltage" out to the low pass filter (any of the 5 "red tick" pins on the link above). Originally this project used pin10 & timer1.
 
