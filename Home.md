@@ -365,9 +365,16 @@ https://learn.sparkfun.com/tutorials/mcp4725-digital-to-analog-converter-hookup-
 
 ![Schematic](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/ProMicro-HX711-MCP4725DAC-Single.png)
 
-![Project Board](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/Project%20Board%20b.jpg)
 
+
+## Pictured Below: "ISP" Arduino (left: Working USB) used to program broken USB Arduino (Right: USB fallen off) 
 ![Project Board with Master ISP and Slave Pro Micros](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/Project%20Board%20with%20IPS%20a.jpg)
+
+
+
+
+## Pictured Below: "ISP" Arduino removed (wires left in place). "Final Working Project" close up.
+![Project Board](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/Project%20Board%20b.jpg)
 
 ## Running Logitech G29 Pedal with Just Brake and Throttle Pedals
 ![Digital DIY Load Cell](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/Pedal%20Digital%20s.jpg)
