@@ -97,6 +97,8 @@ The hx711.h library file details the .begin command having a gain parameter. If 
 		
 If the load cell doesn't perform as expected, switch around either: A+ with A- (red wires) or E+ with E-. (Either option is doing the same thing).		
 
+HX711 library file used : HX711-0.7.3.zip
+
 Useful Info:
 
 https://learn.sparkfun.com/tutorials/load-cell-amplifier-hx711-breakout-hookup-guide?_ga=2.166487294.1982490767.1578266625-357928328.1568243893
@@ -213,9 +215,9 @@ The above MASKs off the 5 MSB's of TCCR1B , clears the lowest 3 LSB's (0b1111100
 
 Whilst trying to resolve the LPF issues with PWM running at a higher frequency the DAC board arrived.
 
-Using this in place of the LPF has had a successful outcome after some slight reconfiguring of the Sketch code.
+Using this in place of the LPF has had a successful outcome after some slight re configuring of the Sketch code.
 
-The DAC board is ran using the I2C protocal as a single Slave device. The DAC purchased, by default is set as single Slave device giving it and I2C address of 0x60.
+The DAC board is ran using the I2C protocol as a single Slave device. The DAC purchased, by default is set as single Slave device giving it and I2C address of 0x60.
 
 DAC
 
