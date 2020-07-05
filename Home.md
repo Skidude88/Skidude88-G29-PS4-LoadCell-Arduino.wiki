@@ -98,6 +98,7 @@ The hx711.h library file details the .begin command having a gain parameter. If 
 If the load cell doesn't perform as expected, switch around either: A+ with A- (red wires) or E+ with E-. (Either option is doing the same thing).		
 
 HX711 library file used : HX711-0.7.3.zip
+( I can't recall where I got this - possibly https://github.com/bogde/HX711/releases)
 
 Useful Info:
 
