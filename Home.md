@@ -14,9 +14,9 @@ Welcome to the Skidude88-G29-PS4-LoadCell-Arduino wiki!
 
 * Low Pass Filter:
 
-* 1x Resistor
+> * 1x Resistor
 
-* 1x Capacitor
+> * 1x Capacitor
 
 or Instead of Low Pass filter
 
@@ -110,7 +110,7 @@ https://www.instructables.com/id/How-to-Interface-HX711-Balance-Module-With-Load
 
 # Single Load Cell
 
-One of the 3 wire load cells has been replaced by 2x 1K resistors to complete the 2nd half of the Wheatstone Bridge.
+One of the 3 wire load cells (previously mentioned above) is replaced by 2x 1K resistors to complete the 2nd half of the Wheatstone Bridge.
 
 See CAD "Single_Holder" by GeekyDeaks.
 
@@ -124,9 +124,9 @@ https://www.instructables.com/id/Tutorial-to-Interface-HX711-With-Load-Cell-Stra
 
 Pedal off = 3.1v
 
-Pedal 100% = 1.9v
+Pedal on 100% = 1.9v
 
-Supplying PWM signal direct to the G29 (pin9) from the Pro Micro didn't work, so a  basic passive low pass filer was added.
+Supplying PWM signal direct to the G29 (pin9) from the Pro Micro didn't work, so a  basic passive low pass filter was added.
 Consisting of :
 
 1x 2.2uF Capacitor
@@ -147,7 +147,7 @@ Use any of the Data pins to receive the HX711 CLK and Data signals (any two of t
 
 https://learn.sparkfun.com/tutorials/pro-micro--fio-v3-hookup-guide/hardware-overview-pro-micro
 
-The get_value data received from the HX711 to pin15, when pressing down really hard on the Load cell(s) is the magnitude of 1,000,000. To make thing easier an arbitrary scalar of 1100 was used.
+The get_value data received from the HX711 to pin15, when pressing down really hard on the Load cell(s) is the magnitude of 1,000,000. To make things easier - an arbitrary scalar of 1100 was used.
 
 Use any of the 5x PWM pins to output the PWM "voltage" out to the low pass filter (any of the 5 "red tick" pins on the link above). Originally this project used pin10 & timer1.
 
@@ -170,19 +170,19 @@ Note: be careful of the USB connector, Unfortunately it doesn't take much to kno
 
 ## TESTING with 5v Board with LPF ,at 16MHZ as USB still required for monitoring\development .
 
-With just pedals connected up to the HX711 and Pro Micro, the lpf (at pedal rest/off), is kicking out 3.1v due to analogWrite(168). 
+With just pedals connected up to the HX711 and Pro Micro, the LPF (at pedal rest/off), is kicking out 3.1v due to analogWrite(168). 
 
-Previously, running with two load cells and a lpf - there were no issues, other than flicker of the brake application.
+Previously, running with two load cells and a LPF - there were no issues, other than flicker of the brake application.
 
 The sketch code, after arbitrary scaling was applied was reading, from the hx711, on full brake, around 700-900 (before being inverted).
 
-Now, with one load cell and the same sketch and scaling, the hx711 is now reading 1000-1500 (before being inverted) with the same\similar force as before being applied. The Sketch has been modified to accommodate this and with a multi-meter hooked up a range from 3.1v-1.9v can be seen.
+Now, with one load cell and the same sketch and scaling, the hx711 is now reading 1000-1500 (before being inverted) with the same\similar force as before being applied. The Sketch has been modified to accommodate this and with a multi-meter hooked up a range from 3.1v-1.9v is now seen.
 
 # Resolving Brake Flicker from LPF
 
 Either increasing the Timer1 frequency from  490Hz to something considerably higher, or change the LPF component values.
 
-GeekyDeaks ran some quick scope tests throught the LPF, simulating the Pro Micro Board running at 8KHz,3.3v, with the default timer1 running at 245Hz (8000000/64/512) and then with an increased timer1 freq 15.6Khz (800000/1/512) for 1.9v output (break fully on) - See Timer Info and Formulas below diagrams.
+GeekyDeaks ran some quick scope tests through the LPF, simulating the Pro Micro Board running at 8KHz,3.3v, with the default timer1 running at 245Hz (8000000/64/512) and then with an increased timer1 freq 15.6Khz (800000/1/512) for 1.9v output (brake fully on) - See Timer Info and Formulas below diagrams.
 
 1.9v output 150 duty, input 3.3v for timer1 @ 245Hz 
 
@@ -208,7 +208,7 @@ Setting No prescalar (div 1): timer1 PWM @ f_CPU 16MHz = 32KHz (16000000/1/512) 
   
 `TCCR1B = (TCCR1B & 0b11111000) | 0b00000001;`
 
-The above MASKs off the 5 MSB's of TCCR1B , clears the lowest 3 LSB's (0b11111000) using the & (AND) and then sets the LSB#1 0b00000001 using |(or). With 0bxxxxx001 being div1: no prescalar. 0bxxxxx010 would set a div8 prescalar
+The above code line MASKs off the 5 MSB's of TCCR1B , clears the lowest 3 LSB's (0b11111000) using the & (AND) and then sets the LSB#1 0b00000001 using |(or). With 0bxxxxx001 being div1: no prescalar. 0bxxxxx010 would set a div8 prescalar
 
 # MCP4725 DAC Board Arrived - Project Success!!!...(Low Pass Filter now abandoned)
 
@@ -348,7 +348,7 @@ f_cpu = 8000000L
 
 These menu settings should set the "bootloader" speeds for the lower 3.3 voltage @  8Mhz and specify the "compiler/cpu speed"
 
-The board, once booted, is still running at 16MHz (fuses only specify the bootload settings). So in the Sketch , set the boards freq to be 8Mhz with the following :
+The board, once booted, is still running at 16MHz (fuses only specify the bootload settings). So in the Sketch , set the board's freq to be 8Mhz with the following :
 
 in the sketch header
 
