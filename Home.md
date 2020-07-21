@@ -381,7 +381,7 @@ https://learn.sparkfun.com/tutorials/mcp4725-digital-to-analog-converter-hookup-
 * 1x HX711
 * 1x MCP4725
 * 2x 1K resistors
-* 2x load cells
+* 1x load cells
  
 ![Schematic](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/ProMicro-HX711-MCP4725DAC-Single.png)
 
