@@ -118,6 +118,8 @@ Useful Info: Step 2 on the link below shows the relevant connections between the
 
 https://www.instructables.com/id/Tutorial-to-Interface-HX711-With-Load-Cell-Straigh/
 
+https://github.com/jstoezel/brake_pedal_beam_load_cell
+
 
 
 # Logitech G29 Pedal (more details on GeekyDeaks project site)
