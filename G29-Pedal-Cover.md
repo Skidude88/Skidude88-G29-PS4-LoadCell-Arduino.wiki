@@ -4,7 +4,7 @@
 
 ## Printed Cover
 
-Didn't print quite as expected - but OK
+Didn't print quite as expected, curve not particularly smooth! - but OK
 
 ![Cover](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/blob/master/img/Cover1.jpg)
 
