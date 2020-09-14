@@ -19,7 +19,7 @@ In the IDE software, using the newly included SparkFun "Pro Micro 5v" as the boa
 
 The device id changed. The device\com port (com4) was no longer available in Windows 10 and requires the SparkFun Pro Micro Windows 10 USB driver to be installed.
 
-Retrospectively examining the board.txt files, the id will have changed form 2341 to 2906.
+Retrospectively examining the boards.txt files, the id will have changed form 2341 to 2906.
 
 I exhausted all avenues to try to install the driver but couldn't get windows 10 to play ball loading the driver from the SparkFun site.  
 
