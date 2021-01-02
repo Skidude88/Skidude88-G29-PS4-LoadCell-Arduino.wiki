@@ -124,11 +124,11 @@ https://github.com/jstoezel/brake_pedal_beam_load_cell
 
 # Logitech G29 Pedal (more details on GeekyDeaks project site)
 
-Pedal off = 3.1v*
+Pedal off = 3.1v *see summer update
 
-Pedal on 100% = 1.9v*
+Pedal on 100% = 1.9v *see summer update
 
-* **Summer 2020 update** - I've investigated these values, they seem to be a bit off. See wiki page  [3.3v Pro Micro and G29](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/wiki/3.3v-Pro-Micro-and-G29)
+**Summer 2020 update** - I've investigated these values, they seem to be a bit off. See wiki page  [3.3v Pro Micro and G29](https://github.com/Skidude88/Skidude88-G29-PS4-LoadCell-Arduino/wiki/3.3v-Pro-Micro-and-G29)
 
 Supplying PWM signal direct to the G29 (pin9) from the Pro Micro didn't work, so a  basic passive low pass filter was added.
 Consisting of :
