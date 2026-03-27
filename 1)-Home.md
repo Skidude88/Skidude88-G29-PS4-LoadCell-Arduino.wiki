@@ -145,7 +145,9 @@ https://provideyourown.com/2011/analogwrite-convert-pwm-to-voltage/
 
 # Arduino Pro Micro 5v 16MHz - Atmega32u4 AVR chip
 
-Requires USB power,so useful to have a PC close to Pedals for (programming and power)
+Requires USB power (for programming and testing prior to wiring up to the G29 wheel),so useful to have a PC close to Pedals 
+
+(If I recall, running USB connected to the Arduino and power from the G29 at the same time, nothing worked)
 
 Use any of the Data pins to receive the HX711 CLK and Data signals (any two of the 18 "Blue" pins on link below). Originally in this project pin15 was used for Data, pin14 for CLK.
 
